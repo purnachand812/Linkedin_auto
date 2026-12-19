@@ -8,6 +8,7 @@
   "phone": "+49 15511064761",
   "linkedin_url": "https://linkedin.com/in/purnachanddandu",
   "github_url": "https://github.com/purnachand812",
+  "portfolio_url": "https://purnachanddandu.netlify.app/",
   "profile_summary": "M.Sc. Data Science, AI & Digital Business student at GISMA University Berlin with hands-on internship experience in ML pipelines, predictive modeling, NLP, and SQL/Redis backend optimization (60% lower API latency at Crack-ED; 87% intent accuracy at Innomatics). Builder of full-stack AI and data products using Python, FastAPI, Pydantic, React, React Native, Supabase, PostgreSQL, and LLM APIs.",
   "employment_preference": {
     "types": ["Working Student (Werkstudent)", "Internship (Praktikum)", "Part-Time (Teilzeit)"],

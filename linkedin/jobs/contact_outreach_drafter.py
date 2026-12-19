@@ -333,6 +333,7 @@ def build_email_draft(job: dict, profile: dict, contact: dict, language: str = "
     location = profile.get("location", "Berlin, Germany")
     linkedin_url = profile.get("linkedin_url", "https://linkedin.com/in/purnachanddandu")
     github_url = profile.get("github_url", "https://github.com/purnachand812")
+    portfolio_url = profile.get("portfolio_url", "https://purnachanddandu.netlify.app/")
 
     title = (job.get("title") or "Data Science / ML Role").strip()
     company = (job.get("company") or "your company").strip()
@@ -394,6 +395,7 @@ Relevante Projekte:
 {projects_block}
 
 Portfolio & Links:
+- Portfolio: {portfolio_url}
 - GitHub: {github_url}
 - LinkedIn: {linkedin_url}
 
@@ -430,6 +432,7 @@ Projects Built So Far:
 {projects_block}
 
 Portfolio & Links:
+- Portfolio: {portfolio_url}
 - GitHub: {github_url}
 - LinkedIn: {linkedin_url}
 

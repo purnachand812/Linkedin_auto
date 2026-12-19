@@ -79,8 +79,10 @@ def render_modern_cv_html(
     location = profile.get("location", "Berlin, Germany")
     linkedin_url = profile.get("linkedin_url", "https://linkedin.com/in/purnachanddandu")
     github_url = profile.get("github_url", "https://github.com/purnachand812")
+    portfolio_url = profile.get("portfolio_url", "https://purnachanddandu.netlify.app/")
     linkedin_disp = linkedin_url.replace("https://", "").replace("http://", "")
     github_disp = github_url.replace("https://", "").replace("http://", "")
+    portfolio_disp = portfolio_url.replace("https://", "").replace("http://", "").rstrip("/")
 
     auth_line = f"{location} &bull; Student Visa (Werkstudent &amp; Internship eligible, no sponsorship needed)"
 
@@ -343,6 +345,7 @@ def render_modern_cv_html(
       <div class="contact-row">
         <a href="mailto:{escape(email)}">{escape(email)}</a> &bull;
         {escape(phone)} &bull;
+        <a href="{escape(portfolio_url)}" target="_blank">{escape(portfolio_disp)}</a> &bull;
         <a href="{escape(linkedin_url)}" target="_blank">{escape(linkedin_disp)}</a> &bull;
         <a href="{escape(github_url)}" target="_blank">{escape(github_disp)}</a>
       </div>
