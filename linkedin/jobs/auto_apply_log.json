@@ -1,180 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "02:25:06",
-      "datetime": "2026-11-28T02:25:06.417916",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:26:06",
-      "datetime": "2026-11-28T02:26:06.479243",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:27:06",
-      "datetime": "2026-11-28T02:27:06.528026",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:28:06",
-      "datetime": "2026-11-28T02:28:06.573932",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:29:06",
-      "datetime": "2026-11-28T02:29:06.621581",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:30:06",
-      "datetime": "2026-11-28T02:30:06.666135",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:31:06",
-      "datetime": "2026-11-28T02:31:06.720585",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:32:06",
-      "datetime": "2026-11-28T02:32:06.765161",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:33:06",
-      "datetime": "2026-11-28T02:33:06.810102",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:34:06",
-      "datetime": "2026-11-28T02:34:06.853915",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:35:06",
-      "datetime": "2026-11-28T02:35:06.900840",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:36:06",
-      "datetime": "2026-11-28T02:36:06.950023",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:37:06",
-      "datetime": "2026-11-28T02:37:06.993492",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:38:07",
-      "datetime": "2026-11-28T02:38:07.039185",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:39:07",
-      "datetime": "2026-11-28T02:39:07.082254",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:40:07",
-      "datetime": "2026-11-28T02:40:07.128884",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:41:07",
-      "datetime": "2026-11-28T02:41:07.175173",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:42:07",
-      "datetime": "2026-11-28T02:42:07.218808",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:43:07",
-      "datetime": "2026-11-28T02:43:07.274618",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:44:07",
-      "datetime": "2026-11-28T02:44:07.323142",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:45:07",
-      "datetime": "2026-11-28T02:45:07.366982",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:46:07",
-      "datetime": "2026-11-28T02:46:07.414058",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:47:07",
-      "datetime": "2026-11-28T02:47:07.458886",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:48:07",
-      "datetime": "2026-11-28T02:48:07.511527",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:49:07",
-      "datetime": "2026-11-28T02:49:07.558022",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:50:07",
-      "datetime": "2026-11-28T02:50:07.602961",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "14:49:47",
-      "datetime": "2026-11-28T14:49:47.896374",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "14:50:48",
-      "datetime": "2026-11-28T14:50:48.001115",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "14:51:48",
-      "datetime": "2026-11-28T14:51:48.071436",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
       "timestamp": "14:52:48",
       "datetime": "2026-11-28T14:52:48.127034",
       "level": "INFO",
@@ -359,6 +185,180 @@
       "datetime": "2026-11-28T15:22:50.024822",
       "level": "INFO",
       "message": "Daily quota reached (5/5). Standing by until tomorrow."
+    },
+    {
+      "timestamp": "21:29:18",
+      "datetime": "2026-12-19T21:29:18.591974",
+      "level": "INFO",
+      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
+    },
+    {
+      "timestamp": "21:29:23",
+      "datetime": "2026-12-19T21:29:23.081509",
+      "level": "SUCCESS",
+      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
+    },
+    {
+      "timestamp": "21:29:23",
+      "datetime": "2026-12-19T21:29:23.082992",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 10 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "21:29:23",
+      "datetime": "2026-12-19T21:29:23.083624",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent*in Retailsteuerung Neufahrzeuge' at Mercedes-Benz Group AG (ID: job-ba-13151_1663584_1_S)"
+    },
+    {
+      "timestamp": "21:29:23",
+      "datetime": "2026-12-19T21:29:23.084606",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-ba-13151_1663584_1_S.pdf"
+    },
+    {
+      "timestamp": "21:29:23",
+      "datetime": "2026-12-19T21:29:23.085554",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-13151_1663584_1_S.pdf"
+    },
+    {
+      "timestamp": "21:29:23",
+      "datetime": "2026-12-19T21:29:23.086505",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "21:29:23",
+      "datetime": "2026-12-19T21:29:23.094667",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for Mercedes-Benz Group AG."
+    },
+    {
+      "timestamp": "21:29:25",
+      "datetime": "2026-12-19T21:29:25.095659",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent Data Science (m/w/d),Berlin,Dortmund,D\u00fcsseldorf' at Materna Information & Communications SE (ID: job-ba-12811_2399696_S)"
+    },
+    {
+      "timestamp": "21:29:25",
+      "datetime": "2026-12-19T21:29:25.096898",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-ba-12811_2399696_S.pdf"
+    },
+    {
+      "timestamp": "21:29:25",
+      "datetime": "2026-12-19T21:29:25.098770",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-12811_2399696_S.pdf"
+    },
+    {
+      "timestamp": "21:29:25",
+      "datetime": "2026-12-19T21:29:25.099723",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "21:29:25",
+      "datetime": "2026-12-19T21:29:25.108410",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for Materna Information & Communications SE."
+    },
+    {
+      "timestamp": "21:29:27",
+      "datetime": "2026-12-19T21:29:27.109415",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent (mwd) Software Development, Data & AI,Heidelberg,Berlin,Ulm' at HMS Analytical Software GmbH (ID: job-ba-12811_2383886_S)"
+    },
+    {
+      "timestamp": "21:29:27",
+      "datetime": "2026-12-19T21:29:27.111035",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-ba-12811_2383886_S.pdf"
+    },
+    {
+      "timestamp": "21:29:27",
+      "datetime": "2026-12-19T21:29:27.111807",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-12811_2383886_S.pdf"
+    },
+    {
+      "timestamp": "21:29:27",
+      "datetime": "2026-12-19T21:29:27.112689",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "21:29:27",
+      "datetime": "2026-12-19T21:29:27.121243",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for HMS Analytical Software GmbH."
+    },
+    {
+      "timestamp": "21:29:29",
+      "datetime": "2026-12-19T21:29:29.122272",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent Sales & Market Intelligence (m/w/d)' at IQ Technologies for Earth and Space GmbH (ID: job-linkedin-4501656491)"
+    },
+    {
+      "timestamp": "21:29:29",
+      "datetime": "2026-12-19T21:29:29.123672",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4501656491.pdf"
+    },
+    {
+      "timestamp": "21:29:29",
+      "datetime": "2026-12-19T21:29:29.124483",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4501656491.pdf"
+    },
+    {
+      "timestamp": "21:29:29",
+      "datetime": "2026-12-19T21:29:29.125506",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "21:29:29",
+      "datetime": "2026-12-19T21:29:29.134241",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for IQ Technologies for Earth and Space GmbH."
+    },
+    {
+      "timestamp": "21:29:31",
+      "datetime": "2026-12-19T21:29:31.135263",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'CRM Content Assistant \u2013 Working Student' at Wolt BerlinTech (ID: job-gh-wolt-8500719)"
+    },
+    {
+      "timestamp": "21:29:31",
+      "datetime": "2026-12-19T21:29:31.136791",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-gh-wolt-8500719.pdf"
+    },
+    {
+      "timestamp": "21:29:31",
+      "datetime": "2026-12-19T21:29:31.137761",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-gh-wolt-8500719.pdf"
+    },
+    {
+      "timestamp": "21:29:31",
+      "datetime": "2026-12-19T21:29:31.139037",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "21:29:31",
+      "datetime": "2026-12-19T21:29:31.152652",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for Wolt BerlinTech."
+    },
+    {
+      "timestamp": "21:29:33",
+      "datetime": "2026-12-19T21:29:33.160031",
+      "level": "SUCCESS",
+      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
     }
   ]
 }
