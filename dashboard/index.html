@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="modern.css?v=1">
 </head>
 <body>
   <!-- Toast Notification Container -->
@@ -927,9 +928,9 @@
           <span class="stat-card-sub">Doctolib / Bosch / Deutsche Bahn (Berlin)</span>
         </div>
         <div class="card stat-card">
-          <span class="stat-card-label">EUROPASS CV STANDARD</span>
-          <div class="stat-card-value" style="color: #38BDF8;">EU 2-PAGE</div>
-          <span class="stat-card-sub">Official European Union Format</span>
+          <span class="stat-card-label">CV FORMAT</span>
+          <div class="stat-card-value">1-PAGE</div>
+          <span class="stat-card-sub">Modern Single-Column Tech CV</span>
         </div>
         <div class="card stat-card">
           <span class="stat-card-label">WORK AUTHORIZATION</span>
@@ -947,13 +948,13 @@
             </div>
             <div>
               <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-                <h3 style="font-size: 1.05rem; color: #F8FAFC; margin: 0;">Official European Union Europass CV Standard</h3>
-                <span class="badge" style="background: rgba(14, 63, 138, 0.5); color: #38BDF8; border: 1px solid #38BDF8; font-size: 0.65rem;">Ares(2022)2356242</span>
-                <span class="badge badge-emerald" style="font-size: 0.65rem;">GERMAN A2</span>
-                <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid #10B981; font-size: 0.65rem;">WERKSTUDENT &bull; INTERNSHIP &bull; PART-TIME</span>
+                <h3 style="font-size: 1.05rem; color: var(--text-main); margin: 0;">1-Page Modern Tech CV (ATS-Friendly)</h3>
+                <span class="badge badge-cyan" style="font-size: 0.65rem;">1 PAGE A4</span>
+                <span class="badge badge-emerald" style="font-size: 0.65rem;">FULL STACK ALIGNED</span>
+                <span class="badge" style="font-size: 0.65rem;">WERKSTUDENT &bull; INTERN</span>
               </div>
-              <p style="font-size: 0.82rem; color: #94A3B8; margin: 0.25rem 0 0 0;">
-                Includes GISMA Berlin Master's Modules, German A2 proficiency, Independent Developer builds (Auslandly CRM, AI Navigation App, Antigravity Agent), and 1+ yr software engineering at Crack-ED.
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0.25rem 0 0 0;">
+                Single-column startup-ready CV built for Berlin tech &amp; AI teams: FastAPI, Pydantic, React, React Native, Supabase, LLM APIs, Django, Redis, PostgreSQL, AWS &amp; Docker aligned with every project bullet.
               </p>
             </div>
           </div>
@@ -1055,6 +1056,86 @@
           <div id="jobs-container">
             <!-- Rendered dynamically by app.js -->
             <div style="padding: 2rem; text-align: center; color: var(--text-dim);">Loading job opportunity radar...</div>
+          </div>
+
+          <!-- Outreach Email Drafts Section (Review & Send Manually) -->
+          <div id="email-drafts-section" class="card" style="margin-top: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem;">
+              <div>
+                <h3 style="font-size: 1rem; font-weight: 600; color: var(--text-main); margin: 0;">
+                  Outreach Email Drafts
+                </h3>
+                <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">
+                  Auto-generated with contact lookup, MSc course, JD alignment, projects, links &amp; contact info. Review before sending.
+                </p>
+              </div>
+              <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
+                <span class="badge badge-cyan" id="drafts-count-total">0 Drafts</span>
+                <span class="badge badge-emerald" id="drafts-count-direct">0 Direct/Named</span>
+                <button class="btn btn-secondary btn-sm" id="btn-gmail-sync-connect" onclick="connectGmailDrafts()">Gmail Drafts</button>
+                <button class="btn btn-primary btn-sm" id="btn-generate-drafts" onclick="generateOutreachDrafts(false)">
+                  Scan &amp; Draft Missing
+                </button>
+              </div>
+            </div>
+
+            <div class="career-toolbar" style="padding: 0.55rem 0.75rem; margin-bottom: 0.85rem;">
+              <div class="filter-group" style="display: inline-flex;">
+                <button class="filter-btn active" id="draft-filter-ALL" onclick="filterEmailDrafts('ALL')">All</button>
+                <button class="filter-btn" id="draft-filter-DRAFT" onclick="filterEmailDrafts('DRAFT')">Draft</button>
+                <button class="filter-btn" id="draft-filter-REVIEWED" onclick="filterEmailDrafts('REVIEWED')">Reviewed</button>
+                <button class="filter-btn" id="draft-filter-SENT" onclick="filterEmailDrafts('SENT')">Sent</button>
+                <button class="filter-btn" id="draft-filter-REPLIED" onclick="filterEmailDrafts('REPLIED')">Replied</button>
+                <button class="filter-btn" id="draft-filter-INTERVIEW" onclick="filterEmailDrafts('INTERVIEW')">Interview</button>
+              </div>
+              <div class="career-toolbar-links">
+                <button class="tool-chip" onclick="runLinkHealthCheck()">Check Live Links</button>
+                <button class="tool-chip" onclick="loadFollowUps()">Follow-Ups</button>
+                <button class="tool-chip" onclick="loadFunnelAnalytics()">Refresh Funnel</button>
+              </div>
+            </div>
+
+            <div id="email-drafts-container" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <div style="padding: 1.5rem; text-align: center; color: var(--text-dim); font-size: 0.85rem;">Loading outreach email drafts...</div>
+            </div>
+          </div>
+
+          <!-- Funnel Analytics & Follow-Up Reminders -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.25rem;">
+            <div class="card" id="funnel-analytics-card">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="font-size: 0.95rem; font-weight: 600; margin: 0;">Application Funnel &amp; Reply Rates</h3>
+                <span class="badge" id="funnel-health-badge">Live</span>
+              </div>
+              <div id="funnel-analytics-body" class="funnel-grid">
+                <div class="funnel-cell"><div class="funnel-cell-label">Fetched</div><div class="funnel-cell-value">--</div></div>
+              </div>
+              <div id="funnel-breakdown" style="margin-top: 0.85rem; font-size: 0.76rem; color: var(--text-muted);"></div>
+            </div>
+
+            <div class="card" id="followups-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <h3 style="font-size: 0.95rem; font-weight: 600; margin: 0;">Follow-Up Queue (Day 5 / Day 10)</h3>
+                <span class="badge badge-warning" id="followups-count-badge">0 Due</span>
+              </div>
+              <div id="followups-container" style="font-size: 0.78rem; color: var(--text-muted);">
+                No follow-ups due yet. Sent drafts automatically appear here after 5 days without a reply.
+              </div>
+            </div>
+          </div>
+
+          <!-- Interview Prep Briefs -->
+          <div class="card" id="interview-prep-card" style="margin-top: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+              <div>
+                <h3 style="font-size: 0.95rem; font-weight: 600; margin: 0;">Interview Prep Briefs</h3>
+                <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0.15rem 0 0 0;">Click "Prep Brief" on any draft card to generate a role-specific cheat sheet.</p>
+              </div>
+              <span class="badge" id="prep-count-badge">0 Saved</span>
+            </div>
+            <div id="interview-prep-container" style="display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.8rem; color: var(--text-muted);">
+              No prep briefs generated yet.
+            </div>
           </div>
         </div>
 
@@ -1304,6 +1385,6 @@
     </div>
   </div>
   <!-- JavaScript Application Entry -->
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

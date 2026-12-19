@@ -1,7 +1,10 @@
 # Ignore LinkedIn OAuth credentials and secret tokens
 linkedin/credentials.json
 linkedin/jobs/email_config.json
+linkedin/jobs/gmail_client_secret.json
+linkedin/jobs/gmail_token.json
 .env
 __pycache__/
 *.pyc
 scratch/
+white-label-linkedin-automation/

@@ -33,6 +33,7 @@ try:
     from linkedin.jobs import resume_tailor
     from linkedin.jobs import cover_letter_generator
     from linkedin.jobs import pdf_converter
+    from linkedin.jobs import contact_outreach_drafter
 except ImportError:
     linkedin_scraper = None
     ats_connector = None
@@ -40,6 +41,7 @@ except ImportError:
     resume_tailor = None
     cover_letter_generator = None
     pdf_converter = None
+    contact_outreach_drafter = None
 
 def load_applied_ids():
     applied_ids = set()
@@ -229,6 +231,13 @@ def refresh_multi_source_radar(max_total=18):
     RADAR_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(RADAR_FILE, "w", encoding="utf-8") as f:
         json.dump(radar_payload, f, indent=2)
+
+    # Auto-extract hiring contacts & save personalized outreach email drafts for review
+    if contact_outreach_drafter:
+        try:
+            contact_outreach_drafter.sync_drafts_for_jobs(selected_jobs, force_regenerate=False)
+        except Exception as e:
+            print(f"[MULTI-RADAR] Outreach draft generation warning: {e}")
 
     print(f"[MULTI-RADAR SUCCESS] Saved {len(selected_jobs)} cross-portal opportunities to jobs_radar.json!")
     return True

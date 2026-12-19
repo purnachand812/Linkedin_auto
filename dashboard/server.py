@@ -67,6 +67,10 @@ try:
     from linkedin.jobs import autonomous_job_agent
     from linkedin.jobs import daily_reporter
     from linkedin.jobs import multi_source_radar
+    from linkedin.jobs import contact_outreach_drafter
+    from linkedin.jobs import gmail_drafts_sync
+    from linkedin.jobs import interview_prep
+    from linkedin.jobs import job_health_and_funnel
 except ImportError:
     job_matcher = None
     resume_tailor = None
@@ -75,6 +79,10 @@ except ImportError:
     autonomous_job_agent = None
     daily_reporter = None
     multi_source_radar = None
+    contact_outreach_drafter = None
+    gmail_drafts_sync = None
+    interview_prep = None
+    job_health_and_funnel = None
 
 
 def load_slop_config():
@@ -511,6 +519,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
             self.handle_get_latest_report()
         elif path == "/api/jobs/email-config":
             self.handle_get_email_config()
+        elif path == "/api/jobs/email-drafts":
+            self.handle_get_email_drafts()
+        elif path == "/api/jobs/follow-ups":
+            self.handle_get_follow_ups()
+        elif path == "/api/jobs/funnel":
+            self.handle_get_funnel()
+        elif path == "/api/jobs/prep":
+            self.handle_get_prep_briefs()
+        elif path == "/api/jobs/gmail/status":
+            self.handle_get_gmail_status()
+        elif path == "/api/jobs/gmail/auth-url":
+            self.handle_get_gmail_auth_url()
+        elif path == "/api/jobs/gmail/callback":
+            self.handle_gmail_oauth_callback(parsed.query)
         elif path == "/api/linkedin/status":
             if publisher:
                 self.send_json(publisher.get_connection_status())
@@ -569,6 +591,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
             self.handle_post_report_send_now(data)
         elif path == "/api/jobs/email-config":
             self.handle_post_email_config(data)
+        elif path == "/api/jobs/email-drafts/generate":
+            self.handle_post_email_drafts_generate(data)
+        elif path == "/api/jobs/email-drafts/update":
+            self.handle_post_email_drafts_update(data)
+        elif path == "/api/jobs/email-drafts/delete":
+            self.handle_post_email_drafts_delete(data)
+        elif path == "/api/jobs/email-drafts/language":
+            self.handle_post_email_draft_language(data)
+        elif path == "/api/jobs/gmail/push-draft":
+            self.handle_post_gmail_push_draft(data)
+        elif path == "/api/jobs/prep/generate":
+            self.handle_post_prep_generate(data)
+        elif path == "/api/jobs/health-check":
+            self.handle_post_health_check(data)
         elif path == "/api/analytics/sync":
             self.handle_post_analytics_sync(data)
         elif path == "/api/analytics/update-post":
@@ -1457,6 +1493,168 @@ class EditorialHandler(SimpleHTTPRequestHandler):
         safe_cfg["has_password"] = bool(safe_cfg.get("smtp_password"))
         safe_cfg["smtp_password"] = "••••••••" if safe_cfg.get("smtp_password") else ""
         self.send_json({"success": True, "config": safe_cfg})
+
+    def handle_get_email_drafts(self):
+        if not contact_outreach_drafter:
+            self.send_json({"error": "Contact outreach drafter module not loaded"}, 500)
+            return
+        try:
+            self.send_json(contact_outreach_drafter.get_all_drafts())
+        except Exception as e:
+            self.send_json({"error": str(e)}, 500)
+
+    def handle_post_email_drafts_generate(self, data):
+        if not contact_outreach_drafter:
+            self.send_json({"error": "Contact outreach drafter module not loaded"}, 500)
+            return
+        try:
+            job_id = data.get("job_id")
+            force = bool(data.get("force", False))
+            if job_id:
+                draft = contact_outreach_drafter.generate_draft_for_job_id(job_id, force_regenerate=True)
+                self.send_json({"success": bool(draft), "draft": draft})
+            else:
+                radar = {}
+                if JOBS_RADAR_FILE.exists():
+                    with open(JOBS_RADAR_FILE, "r", encoding="utf-8") as f:
+                        radar = json.load(f)
+                res = contact_outreach_drafter.sync_drafts_for_jobs(radar.get("jobs", []), force_regenerate=force)
+                self.send_json({"success": True, **res})
+        except Exception as e:
+            self.send_json({"success": False, "error": str(e)}, 500)
+
+    def handle_post_email_drafts_update(self, data):
+        if not contact_outreach_drafter:
+            self.send_json({"error": "Contact outreach drafter module not loaded"}, 500)
+            return
+        draft_id = data.get("draft_id") or data.get("job_id")
+        if not draft_id:
+            self.send_json({"success": False, "error": "draft_id is required"}, 400)
+            return
+        try:
+            updated = contact_outreach_drafter.update_draft(draft_id, data)
+            if not updated:
+                self.send_json({"success": False, "error": "Draft not found"}, 404)
+                return
+            self.send_json({"success": True, "draft": updated})
+        except Exception as e:
+            self.send_json({"success": False, "error": str(e)}, 500)
+
+    def handle_post_email_drafts_delete(self, data):
+        if not contact_outreach_drafter:
+            self.send_json({"error": "Contact outreach drafter module not loaded"}, 500)
+            return
+        draft_id = data.get("draft_id") or data.get("job_id")
+        if not draft_id:
+            self.send_json({"success": False, "error": "draft_id is required"}, 400)
+            return
+        ok = contact_outreach_drafter.delete_draft(draft_id)
+        self.send_json({"success": ok})
+
+    def handle_post_email_draft_language(self, data):
+        if not contact_outreach_drafter:
+            self.send_json({"error": "Contact outreach drafter not loaded"}, 500)
+            return
+        draft_id = data.get("draft_id") or data.get("job_id")
+        lang = data.get("language", "en")
+        if not draft_id:
+            self.send_json({"success": False, "error": "draft_id is required"}, 400)
+            return
+        updated = contact_outreach_drafter.switch_draft_language(draft_id, lang)
+        if not updated:
+            self.send_json({"success": False, "error": "Draft not found"}, 404)
+            return
+        self.send_json({"success": True, "draft": updated})
+
+    def handle_get_follow_ups(self):
+        if not contact_outreach_drafter:
+            self.send_json({"error": "Contact outreach drafter not loaded"}, 500)
+            return
+        reminders = contact_outreach_drafter.get_follow_up_reminders()
+        self.send_json({"count": len(reminders), "reminders": reminders})
+
+    def handle_get_funnel(self):
+        if not job_health_and_funnel:
+            self.send_json({"error": "Funnel module not loaded"}, 500)
+            return
+        self.send_json(job_health_and_funnel.compute_funnel_analytics())
+
+    def handle_post_health_check(self, data):
+        if not job_health_and_funnel:
+            self.send_json({"error": "Health check module not loaded"}, 500)
+            return
+        check_net = bool(data.get("check_network", True))
+        res = job_health_and_funnel.run_dedup_and_link_check(check_network=check_net)
+        self.send_json({"success": True, **res})
+
+    def handle_get_prep_briefs(self):
+        if not interview_prep:
+            self.send_json({"error": "Interview prep module not loaded"}, 500)
+            return
+        self.send_json({"briefs": interview_prep.list_prep_briefs()})
+
+    def handle_post_prep_generate(self, data):
+        if not interview_prep:
+            self.send_json({"error": "Interview prep module not loaded"}, 500)
+            return
+        job_id = data.get("job_id")
+        if not job_id:
+            self.send_json({"success": False, "error": "job_id is required"}, 400)
+            return
+        try:
+            brief = interview_prep.generate_prep_brief(job_id)
+            self.send_json({"success": True, "brief": brief})
+        except Exception as e:
+            self.send_json({"success": False, "error": str(e)}, 500)
+
+    def handle_get_gmail_status(self):
+        if not gmail_drafts_sync:
+            self.send_json({"error": "Gmail sync module not loaded"}, 500)
+            return
+        self.send_json(gmail_drafts_sync.get_status())
+
+    def handle_get_gmail_auth_url(self):
+        if not gmail_drafts_sync:
+            self.send_json({"error": "Gmail sync module not loaded"}, 500)
+            return
+        url = gmail_drafts_sync.get_auth_url()
+        if not url:
+            self.send_json({"success": False, "error": "Missing linkedin/jobs/gmail_client_secret.json"}, 400)
+            return
+        self.send_json({"success": True, "auth_url": url})
+
+    def handle_gmail_oauth_callback(self, query_str):
+        if not gmail_drafts_sync:
+            self.send_error(500, "Gmail sync module not loaded")
+            return
+        params = parse_qs(query_str)
+        code = params.get("code", [None])[0]
+        if not code:
+            self.send_error(400, "Missing OAuth code")
+            return
+        try:
+            gmail_drafts_sync.exchange_code(code)
+            self.send_response(302)
+            self.send_header("Location", "/?gmail_connected=true")
+            self.end_headers()
+        except Exception as e:
+            self.send_error(500, f"Gmail OAuth failed: {e}")
+
+    def handle_post_gmail_push_draft(self, data):
+        if not gmail_drafts_sync or not contact_outreach_drafter:
+            self.send_json({"error": "Modules not loaded"}, 500)
+            return
+        draft_id = data.get("draft_id")
+        store = contact_outreach_drafter.get_all_drafts()
+        draft = next((d for d in store.get("drafts", []) if d.get("draft_id") == draft_id), None)
+        if not draft:
+            self.send_json({"success": False, "error": "Draft not found"}, 404)
+            return
+        try:
+            res = gmail_drafts_sync.push_draft_to_gmail(draft, attach_pdfs=bool(data.get("attach_pdfs", True)))
+            self.send_json(res, 200 if res.get("success") else 400)
+        except Exception as e:
+            self.send_json({"success": False, "error": str(e)}, 500)
 
 
 def run():

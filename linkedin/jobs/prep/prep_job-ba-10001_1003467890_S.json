@@ -1,0 +1,47 @@
+{
+  "job_id": "job-ba-10001_1003467890_S",
+  "job_title": "Werkstudent SEO & AI Search Visibility (m/w/d)",
+  "company": "Verti Versicherung AG",
+  "location": "Teltow 14513, Germany",
+  "match_score": 99,
+  "tech_stack": [
+    "Python",
+    "SQL"
+  ],
+  "generated_at": "2026-12-19T21:18:46.544524",
+  "self_intro_60s": "I am currently completing my MSc in Data Science at GISMA University in Berlin (following my B.Tech in CS — AI & ML). Previously I interned at Crack-ED, where I cut API latency by 60% via SQL tuning and Redis caching and built dashboards for 10,000+ students, and at Innomatics Research Labs building an NLP chatbot at 87% intent accuracy. I live in Berlin with full Werkstudent authorization (20 hrs/week semester, 40 hrs/week breaks) and would love to bring that practical execution to Verti Versicherung AG.",
+  "likely_questions": [
+    "How do you structure a production Python pipeline for reliability, typing, and testability?",
+    "Explain how you profile and eliminate memory or CPU bottlenecks in Python data jobs.",
+    "Walk through a real SQL query optimization you performed — what changed in the execution plan?",
+    "How do you decide between indexing, materialized views, and Redis caching for slow analytics endpoints?",
+    "How do you pick KPIs that actually drive action for non-technical stakeholders?",
+    "Describe a dashboard you built and the concrete decision it helped someone make faster."
+  ],
+  "project_talking_points": [
+    {
+      "project": "AI Germany Navigation App",
+      "stack": "React Native, LLM APIs, Python, Mobile UX",
+      "pitch": "Developed an AI navigation assistant to help international newcomers navigate complex German bureaucratic and registration processes.",
+      "metric": "Streamlined administrative workflows with deterministic multilingual guidance."
+    },
+    {
+      "project": "Antigravity Autonomous LinkedIn AI Engine",
+      "stack": "Python, LinkedIn REST API v202610, OAuth 2.0, FastAPI/HTTPServer, Analytics Automation",
+      "pitch": "Built 24/7 research-first LinkedIn automation engine with 100-point AI scout, Canva-quality visual generation, deterministic screener bank, and continuous CET scheduler.",
+      "metric": "Continuous autonomous reach across Germany and European Union tech ecosystems."
+    },
+    {
+      "project": "Student Performance Prediction",
+      "stack": "Python, Scikit-learn, Pandas, Random Forest, Logistic Regression",
+      "pitch": "Predicted student academic outcomes with 82% accuracy across 5 classification models, with Random Forest outperforming baseline by 18 percentage points.",
+      "metric": "Performed full EDA, feature engineering, and cross-validation on a dataset of 480+ student records with 30+ features."
+    }
+  ],
+  "questions_to_ask": [
+    "What does a successful first 90 days look like for this Werkstudent SEO & AI Search Visibility (m/w/d) role at Verti Versicherung AG?",
+    "Which data or engineering bottleneck is taking up the most team time right now?",
+    "How closely do students / interns collaborate with senior engineers on code reviews and production deploys?"
+  ],
+  "german_note": "If the call starts in German, politely mention your A2 German and active improvement in Berlin while offering to switch to English for deep technical discussion."
+}

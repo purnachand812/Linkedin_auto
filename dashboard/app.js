@@ -85,6 +85,11 @@ function initApp() {
   const savedMode = localStorage.getItem('active_hub_mode') || 'postings';
   switchHubMode(savedMode);
   fetchAutoApplyStatus();
+  loadEmailDrafts();
+  loadFunnelAnalytics();
+  loadFollowUps();
+  loadPrepBriefs();
+  loadGmailSyncStatus();
 
   // Polling for live daemon heartbeat & telemetry every 15s
   setInterval(() => {
@@ -2168,3 +2173,427 @@ window.syncTelemetryLive = async function() {
     showToast('Error syncing analytics: ' + err.message, 'error');
   }
 };
+
+
+// --- Outreach Email Drafts (Review & Send Manually) ---
+let emailDraftsData = [];
+let currentDraftFilter = 'ALL';
+
+async function loadEmailDrafts() {
+  const container = document.getElementById('email-drafts-container');
+  try {
+    const data = await fetch('/api/jobs/email-drafts').then(r => r.json());
+    emailDraftsData = data.drafts || [];
+    const counts = data.counts || {};
+    const totalEl = document.getElementById('drafts-count-total');
+    const directEl = document.getElementById('drafts-count-direct');
+    if (totalEl) totalEl.textContent = `${counts.draft ?? emailDraftsData.length} Drafts (${counts.sent ?? 0} Sent)`;
+    if (directEl) directEl.textContent = `${(counts.direct_email_count ?? 0) + (counts.named_contact_count ?? 0)} Direct/Named`;
+    renderEmailDrafts();
+  } catch (err) {
+    if (container) {
+      container.innerHTML = `<div style="padding: 1rem; color: #F87171; font-size: 0.82rem;">Failed to load email drafts: ${escapeHtml(err.message)}</div>`;
+    }
+  }
+}
+
+function filterEmailDrafts(status) {
+  currentDraftFilter = status;
+  ['ALL', 'DRAFT', 'REVIEWED', 'SENT', 'REPLIED', 'INTERVIEW'].forEach(s => {
+    const btn = document.getElementById(`draft-filter-${s}`);
+    if (btn) btn.classList.toggle('active', s === status);
+  });
+  renderEmailDrafts();
+}
+
+function renderEmailDrafts() {
+  const container = document.getElementById('email-drafts-container');
+  if (!container) return;
+
+  let list = emailDraftsData;
+  if (currentDraftFilter !== 'ALL') {
+    list = list.filter(d => d.status === currentDraftFilter);
+  }
+
+  if (!list.length) {
+    container.innerHTML = `<div style="padding: 1.5rem; text-align: center; color: var(--text-dim); font-size: 0.84rem; background: #0B0F19; border-radius: 8px; border: 1px dashed #334155;">No outreach drafts in this filter. Click <strong>Scan &amp; Draft Missing</strong> to extract contacts and draft emails for all current jobs.</div>`;
+    return;
+  }
+
+  const confBadge = (d) => {
+    if (d.confidence === 'EXTRACTED_EMAIL') return `<span class="badge badge-emerald" style="font-size: 0.65rem;">✓ ${escapeHtml(d.confidence_label)}</span>`;
+    if (d.confidence === 'NAMED_CONTACT') return `<span class="badge badge-cyan" style="font-size: 0.65rem;">👤 ${escapeHtml(d.confidence_label)}</span>`;
+    if (d.confidence === 'INFERRED_DOMAIN') return `<span class="badge badge-warning" style="font-size: 0.65rem;">? ${escapeHtml(d.confidence_label)}</span>`;
+    return `<span class="badge" style="font-size: 0.65rem; background: #1E293B; color: #94A3B8;">🔎 ${escapeHtml(d.confidence_label || 'Verify Contact')}</span>`;
+  };
+
+  container.innerHTML = list.map(d => {
+    const safeId = escapeHtml(d.draft_id);
+    const statusColor = d.status === 'SENT' ? '#10B981' : (d.status === 'REVIEWED' ? '#38BDF8' : '#F59E0B');
+    const mailtoHref = `mailto:${encodeURIComponent(d.to_email || '')}?subject=${encodeURIComponent(d.subject || '')}&body=${encodeURIComponent(d.body || '')}`;
+    const suggHtml = (d.suggested_emails || []).length > 1
+      ? `<div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.25rem;">Suggestions: ${d.suggested_emails.map(em => `<a href="javascript:void(0)" onclick="document.getElementById('draft-to-email-${safeId}').value='${escapeHtml(em)}'" style="color: #38BDF8; margin-right: 0.45rem;">${escapeHtml(em)}</a>`).join('')}</div>`
+      : '';
+
+    return `
+      <div style="background: #0B0F19; border: 1px solid #1E293B; border-radius: 8px; padding: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+              <strong style="color: #F8FAFC; font-size: 0.92rem;">${escapeHtml(d.job_title)}</strong>
+              <span style="font-size: 0.72rem; font-weight: 700; color: ${statusColor}; border: 1px solid ${statusColor}; padding: 1px 6px; border-radius: 4px;">${escapeHtml(d.status)}</span>
+              ${confBadge(d)}
+            </div>
+            <div style="font-size: 0.78rem; color: #94A3B8; margin-top: 2px;">
+              ${escapeHtml(d.company)} &bull; ${escapeHtml(d.location)} &bull; Match: <strong style="color: #10B981;">${d.match_score || 0}%</strong>
+              ${d.contact_phone ? ` &bull; 📞 ${escapeHtml(d.contact_phone)}` : ''}
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+            ${d.linkedin_search_url ? `<a href="${escapeHtml(d.linkedin_search_url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="font-size: 0.7rem; padding: 0.25rem 0.55rem; text-decoration: none;">Find on LinkedIn ↗</a>` : ''}
+            ${d.job_url ? `<a href="${escapeHtml(d.job_url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="font-size: 0.7rem; padding: 0.25rem 0.55rem; text-decoration: none;">Job Post ↗</a>` : ''}
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <div>
+            <label style="display: block; font-size: 0.68rem; color: var(--text-dim); margin-bottom: 2px;">RECIPIENT / HIRING MANAGER</label>
+            <input type="text" id="draft-to-name-${safeId}" value="${escapeHtml(d.to_name || '')}" style="width: 100%; padding: 0.4rem 0.55rem; border-radius: 5px; background: #0F172A; border: 1px solid #334155; color: #F8FAFC; font-size: 0.78rem;">
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.68rem; color: var(--text-dim); margin-bottom: 2px;">RECIPIENT EMAIL (VERIFY BEFORE SENDING)</label>
+            <input type="email" id="draft-to-email-${safeId}" value="${escapeHtml(d.to_email || '')}" placeholder="name@company.com" style="width: 100%; padding: 0.4rem 0.55rem; border-radius: 5px; background: #0F172A; border: 1px solid #334155; color: #38BDF8; font-size: 0.78rem;">
+            ${suggHtml}
+          </div>
+        </div>
+
+        <div style="margin-bottom: 0.5rem;">
+          <label style="display: block; font-size: 0.68rem; color: var(--text-dim); margin-bottom: 2px;">SUBJECT</label>
+          <input type="text" id="draft-subject-${safeId}" value="${escapeHtml(d.subject || '')}" style="width: 100%; padding: 0.4rem 0.55rem; border-radius: 5px; background: #0F172A; border: 1px solid #334155; color: #F8FAFC; font-size: 0.78rem;">
+        </div>
+
+        <details style="margin-bottom: 0.65rem;">
+          <summary style="cursor: pointer; font-size: 0.76rem; color: #38BDF8; font-weight: 600; user-select: none;">Preview / Edit Full Outreach Email</summary>
+          <textarea id="draft-body-${safeId}" rows="12" style="width: 100%; margin-top: 0.45rem; padding: 0.6rem; border-radius: 6px; background: #0F172A; border: 1px solid #334155; color: #E2E8F0; font-size: 0.76rem; font-family: var(--font-mono); line-height: 1.45; resize: vertical;">${escapeHtml(d.body || '')}</textarea>
+        </details>
+
+        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+          <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+            <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem;" onclick="saveEmailDraft('${safeId}')">Save</button>
+            <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem;" onclick="copyEmailDraft('${safeId}')">Copy</button>
+            <a class="btn btn-primary btn-sm" style="font-size: 0.72rem; text-decoration: none;" href="${mailtoHref}">Open Mail</a>
+            <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem;" onclick="pushDraftToGmail('${safeId}')">To Gmail Drafts</button>
+            <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem;" onclick="switchDraftLanguage('${safeId}', '${(d.language || d.detected_language || 'en') === 'de' ? 'en' : 'de'}')">${(d.language || d.detected_language || 'en') === 'de' ? 'Switch EN' : 'Switch DE'}</button>
+            <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem;" onclick="generatePrepBrief('${escapeHtml(d.job_id)}')">Prep Brief</button>
+          </div>
+          <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+            ${d.status !== 'SENT' && d.status !== 'REPLIED' && d.status !== 'INTERVIEW' ? `<button class="btn btn-secondary btn-sm" style="font-size: 0.72rem;" onclick="setEmailDraftStatus('${safeId}', 'SENT')">Mark Sent</button>` : ''}
+            ${d.status === 'SENT' ? `<button class="btn btn-secondary btn-sm" style="font-size: 0.72rem;" onclick="setEmailDraftStatus('${safeId}', 'REPLIED')">Replied</button>` : ''}
+            ${d.status === 'REPLIED' || d.status === 'SENT' ? `<button class="btn btn-secondary btn-sm" style="font-size: 0.72rem;" onclick="setEmailDraftStatus('${safeId}', 'INTERVIEW')">Interview</button>` : ''}
+            <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem; color: #D95353;" onclick="deleteEmailDraft('${safeId}')">Delete</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function generateOutreachDrafts(force = false) {
+  const btn = document.getElementById('btn-generate-drafts');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Scanning contacts...';
+  }
+  try {
+    const res = await fetch('/api/jobs/email-drafts/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ force })
+    }).then(r => r.json());
+    if (res.success) {
+      showToast(`Drafts synced: +${res.created || 0} new, ${res.updated || 0} updated.`, 'success');
+      await loadEmailDrafts();
+    } else {
+      showToast(res.error || 'Failed to generate drafts', 'error');
+    }
+  } catch (err) {
+    showToast('Error generating drafts: ' + err.message, 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Scan & Draft Missing';
+    }
+  }
+}
+
+async function saveEmailDraft(draftId) {
+  const payload = {
+    draft_id: draftId,
+    to_name: document.getElementById(`draft-to-name-${draftId}`)?.value.trim() || '',
+    to_email: document.getElementById(`draft-to-email-${draftId}`)?.value.trim() || '',
+    subject: document.getElementById(`draft-subject-${draftId}`)?.value.trim() || '',
+    body: document.getElementById(`draft-body-${draftId}`)?.value || ''
+  };
+  try {
+    const res = await fetch('/api/jobs/email-drafts/update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(r => r.json());
+    if (res.success) {
+      showToast('Outreach draft saved!', 'success');
+      await loadEmailDrafts();
+    } else {
+      showToast(res.error || 'Save failed', 'error');
+    }
+  } catch (err) {
+    showToast('Error saving draft: ' + err.message, 'error');
+  }
+}
+
+function copyEmailDraft(draftId) {
+  const to = document.getElementById(`draft-to-email-${draftId}`)?.value || '';
+  const subj = document.getElementById(`draft-subject-${draftId}`)?.value || '';
+  const body = document.getElementById(`draft-body-${draftId}`)?.value || '';
+  const full = `To: ${to}\nSubject: ${subj}\n\n${body}`;
+  navigator.clipboard.writeText(full).then(() => {
+    showToast('Copied recipient, subject & email body!', 'success');
+  });
+}
+
+async function setEmailDraftStatus(draftId, status) {
+  try {
+    const res = await fetch('/api/jobs/email-drafts/update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ draft_id: draftId, status })
+    }).then(r => r.json());
+    if (res.success) {
+      showToast(`Draft marked as ${status}.`, 'success');
+      await loadEmailDrafts();
+    }
+  } catch (err) {
+    showToast('Status update failed: ' + err.message, 'error');
+  }
+}
+
+async function deleteEmailDraft(draftId) {
+  if (!confirm('Delete this outreach email draft?')) return;
+  try {
+    const res = await fetch('/api/jobs/email-drafts/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ draft_id: draftId })
+    }).then(r => r.json());
+    if (res.success) {
+      showToast('Draft deleted.', 'info');
+      await loadEmailDrafts();
+    }
+  } catch (err) {
+    showToast('Delete failed: ' + err.message, 'error');
+  }
+}
+
+window.loadEmailDrafts = loadEmailDrafts;
+window.filterEmailDrafts = filterEmailDrafts;
+window.generateOutreachDrafts = generateOutreachDrafts;
+window.saveEmailDraft = saveEmailDraft;
+window.copyEmailDraft = copyEmailDraft;
+window.setEmailDraftStatus = setEmailDraftStatus;
+window.deleteEmailDraft = deleteEmailDraft;
+
+async function switchDraftLanguage(draftId, lang) {
+  showToast(`Regenerating draft in ${lang.toUpperCase()}...`, 'info');
+  try {
+    const res = await fetch('/api/jobs/email-drafts/language', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ draft_id: draftId, language: lang })
+    }).then(r => r.json());
+    if (res.success) {
+      showToast(`Draft updated to ${lang.toUpperCase()}.`, 'success');
+      await loadEmailDrafts();
+    } else {
+      showToast(res.error || 'Language switch failed', 'error');
+    }
+  } catch (err) {
+    showToast('Error: ' + err.message, 'error');
+  }
+}
+
+async function loadGmailSyncStatus() {
+  const btn = document.getElementById('btn-gmail-sync-connect');
+  if (!btn) return;
+  try {
+    const st = await fetch('/api/jobs/gmail/status').then(r => r.json());
+    if (st.connected) {
+      btn.textContent = 'Gmail Connected';
+      btn.style.borderColor = '#2EA06B';
+    } else if (st.configured) {
+      btn.textContent = 'Connect Gmail Drafts';
+    } else {
+      btn.textContent = 'Gmail OAuth Setup';
+    }
+  } catch (_) {}
+}
+
+async function connectGmailDrafts() {
+  try {
+    const st = await fetch('/api/jobs/gmail/status').then(r => r.json());
+    if (st.connected) {
+      showToast('Gmail Drafts OAuth2 is connected (gmail.compose only — never auto-sends).', 'success');
+      return;
+    }
+    const auth = await fetch('/api/jobs/gmail/auth-url').then(r => r.json());
+    if (auth.success && auth.auth_url) {
+      window.location.href = auth.auth_url;
+    } else {
+      showToast(st.setup_note || 'Add linkedin/jobs/gmail_client_secret.json first.', 'info');
+    }
+  } catch (err) {
+    showToast('Gmail setup error: ' + err.message, 'error');
+  }
+}
+
+async function pushDraftToGmail(draftId) {
+  showToast('Saving draft (with PDF resume) to Gmail Drafts...', 'info');
+  try {
+    const res = await fetch('/api/jobs/gmail/push-draft', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ draft_id: draftId, attach_pdfs: true })
+    }).then(r => r.json());
+    if (res.success) {
+      showToast(`Saved to Gmail Drafts (${(res.attached_files || []).length} PDFs attached).`, 'success');
+    } else {
+      showToast(res.error || 'Connect Gmail OAuth2 first.', 'info');
+    }
+  } catch (err) {
+    showToast('Gmail draft sync error: ' + err.message, 'error');
+  }
+}
+
+async function loadFunnelAnalytics() {
+  const body = document.getElementById('funnel-analytics-body');
+  const breakdown = document.getElementById('funnel-breakdown');
+  if (!body) return;
+  try {
+    const data = await fetch('/api/jobs/funnel').then(r => r.json());
+    const s = data.stages || {};
+    const r = data.rates || {};
+    body.innerHTML = `
+      <div class="funnel-cell"><div class="funnel-cell-label">Fetched</div><div class="funnel-cell-value">${s.fetched ?? 0}</div><div class="funnel-cell-sub">Active radar</div></div>
+      <div class="funnel-cell"><div class="funnel-cell-label">Drafted</div><div class="funnel-cell-value">${s.drafted ?? 0}</div><div class="funnel-cell-sub">${r.draft_coverage_pct ?? 0}% coverage</div></div>
+      <div class="funnel-cell"><div class="funnel-cell-label">Sent</div><div class="funnel-cell-value">${s.sent ?? 0}</div><div class="funnel-cell-sub">${r.send_rate_pct ?? 0}% of drafts</div></div>
+      <div class="funnel-cell"><div class="funnel-cell-label">Replied</div><div class="funnel-cell-value">${s.replied ?? 0}</div><div class="funnel-cell-sub">${r.reply_rate_pct ?? 0}% reply rate</div></div>
+      <div class="funnel-cell"><div class="funnel-cell-label">Interviews</div><div class="funnel-cell-value">${s.interviews ?? 0}</div><div class="funnel-cell-sub">${r.interview_rate_pct ?? 0}% conv.</div></div>
+    `;
+    if (breakdown) {
+      const portals = Object.entries(data.by_portal || {}).map(([name, v]) => `${escapeHtml(name)}: ${v.fetched} (${v.sent} sent)`).join(' · ');
+      const roles = Object.entries(data.by_role || {}).map(([name, v]) => `${escapeHtml(name)}: ${v.total}`).join(' · ');
+      breakdown.innerHTML = `<div><strong>Portals:</strong> ${portals || 'None yet'}</div><div style="margin-top: 3px;"><strong>Tracks:</strong> ${roles || 'None yet'}</div>`;
+    }
+  } catch (err) {
+    body.innerHTML = `<div style="color: var(--text-dim); font-size: 0.78rem;">Funnel unavailable.</div>`;
+  }
+}
+
+async function loadFollowUps() {
+  const el = document.getElementById('followups-container');
+  const badge = document.getElementById('followups-count-badge');
+  if (!el) return;
+  try {
+    const data = await fetch('/api/jobs/follow-ups').then(r => r.json());
+    const list = data.reminders || [];
+    if (badge) badge.textContent = `${list.length} Due`;
+    if (!list.length) {
+      el.textContent = 'No follow-ups due right now. Sent drafts appear here after 5 or 10 days.';
+      return;
+    }
+    el.innerHTML = list.map(item => `
+      <div style="padding: 0.65rem; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 6px; margin-bottom: 0.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <strong style="color: var(--text-main);">${escapeHtml(item.company)} — ${escapeHtml(item.job_title)}</strong>
+          <span class="badge badge-warning">Day ${item.stage} (${item.days_since_sent}d)</span>
+        </div>
+        <pre style="white-space: pre-wrap; font-family: var(--font-ui); font-size: 0.74rem; color: var(--text-muted); margin: 0.45rem 0 0;">${escapeHtml(item.follow_up_draft)}</pre>
+        <div style="margin-top: 0.45rem;">
+          <button class="btn btn-secondary btn-sm" style="font-size: 0.7rem;" onclick="navigator.clipboard.writeText(${JSON.stringify(item.follow_up_draft).replace(/"/g, '&quot;')}); showToast('Copied follow-up text.', 'success');">Copy Follow-Up</button>
+        </div>
+      </div>
+    `).join('');
+  } catch (_) {}
+}
+
+async function runLinkHealthCheck() {
+  showToast('Deduplicating & checking live job links...', 'info');
+  try {
+    const res = await fetch('/api/jobs/health-check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ check_network: true })
+    }).then(r => r.json());
+    if (res.success) {
+      showToast(`Checked: ${res.live} live, ${res.expired} expired, ${res.duplicates_removed} dupes removed.`, 'success');
+      const hb = document.getElementById('funnel-health-badge');
+      if (hb) hb.textContent = `${res.live} Live / ${res.expired} Expired`;
+    }
+  } catch (err) {
+    showToast('Link check error: ' + err.message, 'error');
+  }
+}
+
+async function generatePrepBrief(jobId) {
+  showToast('Generating interview prep brief...', 'info');
+  try {
+    const res = await fetch('/api/jobs/prep/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ job_id: jobId })
+    }).then(r => r.json());
+    if (res.success) {
+      showToast('Interview prep brief saved below.', 'success');
+      await loadPrepBriefs();
+      document.getElementById('interview-prep-card')?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      showToast(res.error || 'Prep brief failed', 'error');
+    }
+  } catch (err) {
+    showToast('Prep error: ' + err.message, 'error');
+  }
+}
+
+async function loadPrepBriefs() {
+  const el = document.getElementById('interview-prep-container');
+  const badge = document.getElementById('prep-count-badge');
+  if (!el) return;
+  try {
+    const data = await fetch('/api/jobs/prep').then(r => r.json());
+    const briefs = data.briefs || [];
+    if (badge) badge.textContent = `${briefs.length} Saved`;
+    if (!briefs.length) {
+      el.textContent = 'No prep briefs generated yet. Click "Prep Brief" on any draft card above.';
+      return;
+    }
+    el.innerHTML = briefs.map(b => `
+      <details style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.7rem 0.85rem;">
+        <summary style="cursor: pointer; font-weight: 600; color: var(--text-main);">${escapeHtml(b.company)} — ${escapeHtml(b.job_title)} <span style="font-weight: 400; color: var(--text-dim);">(${b.match_score || 0}% match)</span></summary>
+        <div style="margin-top: 0.65rem; font-size: 0.77rem; line-height: 1.5; color: var(--text-muted);">
+          <div style="margin-bottom: 0.5rem;"><strong style="color: var(--text-main);">60s Intro:</strong> ${escapeHtml(b.self_intro_60s)}</div>
+          <div style="margin-bottom: 0.5rem;"><strong style="color: var(--text-main);">Likely Questions:</strong><ul style="margin: 0.25rem 0 0 1.2rem;">${(b.likely_questions || []).map(q => `<li>${escapeHtml(q)}</li>`).join('')}</ul></div>
+          <div style="margin-bottom: 0.5rem;"><strong style="color: var(--text-main);">Project Talking Points:</strong><ul style="margin: 0.25rem 0 0 1.2rem;">${(b.project_talking_points || []).map(p => `<li><strong>${escapeHtml(p.project)}:</strong> ${escapeHtml(p.metric || p.pitch)}</li>`).join('')}</ul></div>
+          <div><strong style="color: var(--text-main);">Ask the Interviewer:</strong><ul style="margin: 0.25rem 0 0 1.2rem;">${(b.questions_to_ask || []).map(q => `<li>${escapeHtml(q)}</li>`).join('')}</ul></div>
+        </div>
+      </details>
+    `).join('');
+  } catch (_) {}
+}
+
+window.switchDraftLanguage = switchDraftLanguage;
+window.connectGmailDrafts = connectGmailDrafts;
+window.pushDraftToGmail = pushDraftToGmail;
+window.loadFunnelAnalytics = loadFunnelAnalytics;
+window.loadFollowUps = loadFollowUps;
+window.runLinkHealthCheck = runLinkHealthCheck;
+window.generatePrepBrief = generatePrepBrief;
+window.loadPrepBriefs = loadPrepBriefs;
