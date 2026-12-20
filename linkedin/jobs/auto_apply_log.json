@@ -1,30 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "21:29:23",
-      "datetime": "2026-12-19T21:29:23.084606",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-ba-13151_1663584_1_S.pdf"
-    },
-    {
-      "timestamp": "21:29:23",
-      "datetime": "2026-12-19T21:29:23.085554",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-13151_1663584_1_S.pdf"
-    },
-    {
-      "timestamp": "21:29:23",
-      "datetime": "2026-12-19T21:29:23.086505",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "21:29:23",
-      "datetime": "2026-12-19T21:29:23.094667",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for Mercedes-Benz Group AG."
-    },
-    {
       "timestamp": "21:29:25",
       "datetime": "2026-12-19T21:29:25.095659",
       "level": "INFO",
@@ -359,6 +335,30 @@
       "datetime": "2026-12-20T15:58:34.733433",
       "level": "INFO",
       "message": "Daily quota reached (5/5). Standing by until tomorrow."
+    },
+    {
+      "timestamp": "19:48:19",
+      "datetime": "2026-12-20T19:48:19.656712",
+      "level": "INFO",
+      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
+    },
+    {
+      "timestamp": "19:48:23",
+      "datetime": "2026-12-20T19:48:23.936215",
+      "level": "SUCCESS",
+      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
+    },
+    {
+      "timestamp": "19:48:23",
+      "datetime": "2026-12-20T19:48:23.936709",
+      "level": "INFO",
+      "message": "Daily quota reached (5/5). Standing by until tomorrow."
+    },
+    {
+      "timestamp": "19:48:23",
+      "datetime": "2026-12-20T19:48:23.939096",
+      "level": "SUCCESS",
+      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
     }
   ]
 }
