@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T01:16:01.433626",
+  "updated_at": "2026-12-20T00:24:28.092436",
   "drafts": [
     {
       "draft_id": "draft-job-ba-13151_1663584_1_S",
@@ -694,6 +694,44 @@
       "notes": "",
       "created_at": "2026-12-20T00:36:04.286357",
       "updated_at": "2026-12-20T00:36:52.367597"
+    },
+    {
+      "draft_id": "draft-job-ba-12811_2399696_S",
+      "job_id": "job-ba-12811_2399696_S",
+      "job_title": "Werkstudent Data Science (m/w/d),Berlin,Dortmund,Düsseldorf",
+      "company": "Materna Information & Communications SE",
+      "location": "Berlin 10117, Germany",
+      "work_type": "Werkstudent",
+      "language": "en",
+      "detected_language": "de",
+      "portal_source": "BUNDESAGENTUR",
+      "portal_name": "Bundesagentur für Arbeit",
+      "match_score": 99,
+      "job_url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/12811-2399696-S",
+      "resume_url": "/resumes/resume_job-ba-12811_2399696_S.pdf",
+      "cover_letter_url": "/resumes/cover_letter_job-ba-12811_2399696_S.pdf",
+      "to_name": "Materna Information & Communications SE Recruiting / Hiring Team",
+      "contact_role": "Hiring Manager / Talent Acquisition",
+      "to_email": "recruiting@materna.de",
+      "suggested_emails": [
+        "recruiting@materna.de",
+        "careers@materna.de",
+        "jobs@materna.de"
+      ],
+      "all_extracted_emails": [],
+      "contact_phone": "",
+      "confidence": "INFERRED_DOMAIN",
+      "confidence_label": "Suggested Recruiting Email (Verify)",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Materna+Information+%26+Communications+recruiter+OR+hiring+manager+OR+Data+Science+lead",
+      "subject": "Werkstudent Data Science (m/w/d),Berlin,Dortmund,Düsseldorf - Purnachandra Madhukar",
+      "body": "Hi Materna Information & Communications SE Team,\n\nI came across your Werkstudent Data Science (m/w/d),Berlin,Dortmund,Düsseldorf opening at Materna Information & Communications SE (https://www.arbeitsagentur.de/jobsuche/jobdetail/12811-2399696-S) and wanted to reach out directly.\n\nI am currently doing my M.Sc. Data Science, AI & Digital Business at GISMA University of Applied Sciences in Berlin (Expected 2028), with hands-on internship experience in Python, ML pipelines, and SQL/Redis optimization. I am already based in Berlin with full Werkstudent and internship work rights (no sponsorship needed).\n\nFull disclosure with a small personal touch: I actually discovered this role, tailored my 1-page CV, and prepared this draft using my own open-source project, Linkedin_auto (https://github.com/purnachand812/Linkedin_auto). I review every email myself before sending - no blind spam.\n\nI have attached my 1-page CV and cover letter so I won't repeat the details here. Happy to have a quick chat whenever it suits you.\n\nBest,\nPurnachandra Madhukar\n+49 15511064761 | purnachand0812@gmail.com\nPortfolio: https://purnachanddandu.netlify.app/\nLinkedIn: https://linkedin.com/in/purnachanddandu | GitHub: https://github.com/purnachand812",
+      "status": "DRAFT",
+      "sent_at": "",
+      "follow_up_count": 0,
+      "follow_up_draft": "",
+      "notes": "",
+      "created_at": "2026-12-20T00:24:28.092375",
+      "updated_at": "2026-12-20T00:24:28.092375"
     },
     {
       "draft_id": "draft-job-ba-10001_1004053751_S",

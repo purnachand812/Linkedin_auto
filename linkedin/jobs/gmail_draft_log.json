@@ -1,0 +1,70 @@
+{
+  "pushed_keys": [
+    "job-ba-10001_1003467890_S::karriere@verti.de",
+    "job-ba-10001_1003467890_S::service@verti.de",
+    "job-ba-13151_1663584_1_S::eberhardv.lobenstein@mercedes-benz.com",
+    "job-ba-15794_469209_49013_1_S::career@deloitte.de",
+    "job-linkedin-4499973157::info@getmomo.de",
+    "job-linkedin-4502579875::ebi-personal@vimerox.de",
+    "job-linkedin-4502579875::zentrale@vimerox.de",
+    "job-linkedin-4502806045::info@hypofriend.de"
+  ],
+  "history": [
+    {
+      "key": "job-ba-15794_469209_49013_1_S::career@deloitte.de",
+      "company": "Deloitte GmbH",
+      "to_email": "career@deloitte.de",
+      "gmail_draft_id": "r7006393363119138817",
+      "created_at": "2026-12-20T00:24:31.800021"
+    },
+    {
+      "key": "job-ba-10001_1003467890_S::karriere@verti.de",
+      "company": "Verti Versicherung AG",
+      "to_email": "karriere@verti.de",
+      "gmail_draft_id": "r-4784109855569792674",
+      "created_at": "2026-12-20T00:24:33.314126"
+    },
+    {
+      "key": "job-linkedin-4502579875::ebi-personal@vimerox.de",
+      "company": "Vimerox Real Estate Management GmbH",
+      "to_email": "ebi-personal@vimerox.de",
+      "gmail_draft_id": "r-2984449009259579195",
+      "created_at": "2026-12-20T00:24:34.793811"
+    },
+    {
+      "key": "job-ba-13151_1663584_1_S::eberhardv.lobenstein@mercedes-benz.com",
+      "company": "Mercedes-Benz Group AG",
+      "to_email": "eberhardv.lobenstein@mercedes-benz.com",
+      "gmail_draft_id": "r-6566897824910327285",
+      "created_at": "2026-12-20T00:24:36.359043"
+    },
+    {
+      "key": "job-ba-10001_1003467890_S::service@verti.de",
+      "company": "Verti Versicherung AG",
+      "to_email": "service@verti.de",
+      "gmail_draft_id": "r356959769948003677",
+      "created_at": "2026-12-20T00:24:37.893417"
+    },
+    {
+      "key": "job-linkedin-4502579875::zentrale@vimerox.de",
+      "company": "Vimerox Real Estate Management GmbH",
+      "to_email": "zentrale@vimerox.de",
+      "gmail_draft_id": "r-3565831361160651372",
+      "created_at": "2026-12-20T00:24:39.445897"
+    },
+    {
+      "key": "job-linkedin-4502806045::info@hypofriend.de",
+      "company": "Hypofriend",
+      "to_email": "info@hypofriend.de",
+      "gmail_draft_id": "r3868522344363860112",
+      "created_at": "2026-12-20T00:24:41.123887"
+    },
+    {
+      "key": "job-linkedin-4499973157::info@getmomo.de",
+      "company": "getmomo",
+      "to_email": "info@getmomo.de",
+      "gmail_draft_id": "r-1193257337293290930",
+      "created_at": "2026-12-20T00:24:42.610278"
+    }
+  ]
+}
