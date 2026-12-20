@@ -2189,6 +2189,8 @@ async function loadEmailDrafts() {
     const directEl = document.getElementById('drafts-count-direct');
     if (totalEl) totalEl.textContent = `${counts.draft ?? emailDraftsData.length} Drafts (${counts.sent ?? 0} Sent)`;
     if (directEl) directEl.textContent = `${(counts.direct_email_count ?? 0) + (counts.named_contact_count ?? 0)} Direct/Named`;
+    const jumpDrafts = document.getElementById('jump-drafts-count');
+    if (jumpDrafts) jumpDrafts.textContent = `(${counts.total ?? emailDraftsData.length})`;
     renderEmailDrafts();
   } catch (err) {
     if (container) {
@@ -2571,6 +2573,8 @@ async function loadPrepBriefs() {
     const data = await fetch('/api/jobs/prep').then(r => r.json());
     const briefs = data.briefs || [];
     if (badge) badge.textContent = `${briefs.length} Saved`;
+    const jumpPrep = document.getElementById('jump-prep-count');
+    if (jumpPrep) jumpPrep.textContent = `(${briefs.length})`;
     if (!briefs.length) {
       el.textContent = 'No prep briefs generated yet. Click "Prep Brief" on any draft card above.';
       return;

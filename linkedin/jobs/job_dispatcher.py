@@ -71,15 +71,18 @@ def generate_recruiter_note(job_info, hiring_manager_name="Hiring Team"):
     Generates a concise, high-signal LinkedIn message to the recruiter or hiring manager.
     Follows voice.md guidelines (zero corporate clichés, zero em-dashes).
     """
-    title = job_info.get("title", "AI Engineer")
+    title = job_info.get("title", "Data / AI Engineer")
     company = job_info.get("company", "the team")
     location = job_info.get("location", "Berlin")
+    profile = load_json(PROFILE_FILE, {})
+    portfolio = profile.get("portfolio_url", "https://purnachanddandu.netlify.app/")
 
     note = (
         f"Hi {hiring_manager_name}, I saw {company}'s opening for {title} in {location}. "
-        f"I am an MSc Data Science student based in Berlin (GISMA University) researching hallucination attribution in multi-step LLM agent trajectories. "
-        f"I have hands-on experience building Python ML pipelines, SQL/Redis backends, and typed FastAPI agent services, with full German Werkstudent work authorization. "
-        f"I submitted my application and would be glad to connect."
+        f"I am pursuing my M.Sc. Data Science, AI & Digital Business at GISMA University Berlin (Expected 2028), "
+        f"with internship experience cutting API latency by 60% via SQL/Redis at Crack-ED and building an NLP chatbot at 87% intent accuracy at Innomatics. "
+        f"I have full Werkstudent & Internship work authorization in Germany (no sponsorship needed) and would be glad to connect. "
+        f"Portfolio: {portfolio}"
     )
     return note
 
@@ -121,13 +124,16 @@ def build_ats_application_packet(job_info, resume_url, cover_letter_url):
             "email": profile.get("email", "purnachand0812@gmail.com"),
             "phone": profile.get("phone", "+49 15511064761"),
             "city": "Berlin, Germany",
+            "portfolio_url": profile.get("portfolio_url", "https://purnachanddandu.netlify.app/"),
             "linkedin_url": profile.get("linkedin_url", "https://linkedin.com/in/purnachanddandu"),
             "github_url": profile.get("github_url", "https://github.com/purnachand812"),
             "university": "GISMA University of Applied Sciences, Berlin",
-            "degree": "M.Sc. in Data Science (EQF Level 7)"
+            "degree": "M.Sc. Data Science, AI & Digital Business (Expected 2028)"
         },
         "screener_responses": resolved_screeners,
         "attachments": {
+            "cv_pdf": resume_url,
+            "cover_letter_pdf": cover_letter_url,
             "europass_cv_pdf": resume_url,
             "europass_cover_letter_pdf": cover_letter_url
         },

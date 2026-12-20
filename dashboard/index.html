@@ -915,6 +915,18 @@
         </div>
       </div>
 
+      <!-- Quick-Jump Navigation Bar (1-click access to every career tool) -->
+      <div class="career-toolbar" style="margin-bottom: 1rem;">
+        <div class="career-toolbar-links">
+          <button class="tool-chip" onclick="document.getElementById('jobs-container')?.scrollIntoView({behavior:'smooth'})">Curated Jobs</button>
+          <button class="tool-chip" style="border-color:#5B8DEF;color:#EDEDEF;" onclick="document.getElementById('email-drafts-section')?.scrollIntoView({behavior:'smooth'})">Outreach Drafts <span id="jump-drafts-count" style="opacity:0.8;">(0)</span></button>
+          <button class="tool-chip" onclick="document.getElementById('followups-card')?.scrollIntoView({behavior:'smooth'})">Follow-Ups (Day 5/10)</button>
+          <button class="tool-chip" onclick="document.getElementById('funnel-analytics-card')?.scrollIntoView({behavior:'smooth'})">Funnel Analytics</button>
+          <button class="tool-chip" style="border-color:#2EA06B;color:#EDEDEF;" onclick="document.getElementById('interview-prep-card')?.scrollIntoView({behavior:'smooth'})">Interview Prep Kit <span id="jump-prep-count" style="opacity:0.8;">(0)</span></button>
+        </div>
+        <button class="tool-chip" onclick="runLinkHealthCheck()">Check Live Links</button>
+      </div>
+
       <!-- High-Signal Summary Row -->
       <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 1.5rem;">
         <div class="card stat-card">
@@ -1385,6 +1397,6 @@
     </div>
   </div>
   <!-- JavaScript Application Entry -->
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

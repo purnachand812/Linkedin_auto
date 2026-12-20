@@ -1083,6 +1083,28 @@
       </div>
     </div>
 
+    <!-- TAB 5B: OUTREACH EMAIL DRAFTS (Mobile-First Contact & Mail Drafts) -->
+    <div id="pane-drafts" class="tab-pane">
+      <div class="section-title">
+        <span>Outreach Drafts (<span id="count-drafts-rendered">0</span>)</span>
+        <span style="font-size: 0.7rem; color: var(--emerald);">● Review &amp; Send Manually</span>
+      </div>
+      <div id="mobile-drafts-list">
+        <div style="padding: 1.5rem; text-align: center; color: var(--text-dim); font-size: 0.82rem;">Loading company contacts &amp; email drafts...</div>
+      </div>
+    </div>
+
+    <!-- TAB 5C: INTERVIEW PREP KIT -->
+    <div id="pane-prep" class="tab-pane">
+      <div class="section-title">
+        <span>Interview Prep Kit (<span id="count-prep-rendered">0</span>)</span>
+        <span style="font-size: 0.7rem; color: var(--cyan);">● Cheat Sheets &amp; Questions</span>
+      </div>
+      <div id="mobile-prep-list">
+        <div style="padding: 1.5rem; text-align: center; color: var(--text-dim); font-size: 0.82rem;">Loading interview prep briefs...</div>
+      </div>
+    </div>
+
     <!-- TAB 6: BOT LOGS & TELEMETRY -->
     <div id="pane-logs" class="tab-pane">
       <div class="section-title">
@@ -1105,6 +1127,14 @@
     <button class="nav-btn" onclick="switchTab('radar')" id="nav-radar">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
       <span>Radar</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('drafts')" id="nav-drafts">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>Drafts</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('prep')" id="nav-prep">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Prep</span>
     </button>
     <button class="nav-btn" onclick="switchTab('report')" id="nav-report">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -1184,6 +1214,7 @@
       const apiMap = {
         'linkedin/jobs/jobs_radar.json': '/api/jobs/radar',
         'linkedin/jobs/applied_history.json': '/api/jobs/applied',
+        'linkedin/jobs/email_drafts.json': '/api/jobs/email-drafts',
         'linkedin/queue/queue_summary.json': '/api/queue',
         'linkedin/history/daemon_status.json': '/api/daemon/status',
         'linkedin/history/weekly_audit_report.json': '/api/analytics'
@@ -1273,6 +1304,8 @@
         // Update Bottom Nav buttons
         document.getElementById('nav-applied').style.display = 'none';
         document.getElementById('nav-radar').style.display = 'none';
+        document.getElementById('nav-drafts').style.display = 'none';
+        document.getElementById('nav-prep').style.display = 'none';
         document.getElementById('nav-report').style.display = 'none';
         document.getElementById('nav-posts').style.display = 'flex';
         document.getElementById('nav-growth').style.display = 'flex';
@@ -1280,7 +1313,7 @@
         
         // If current active tab is a jobs tab, switch to queue
         const activePane = document.querySelector('.tab-pane.active');
-        if (!activePane || ['pane-applied', 'pane-radar', 'pane-report'].includes(activePane.id)) {
+        if (!activePane || ['pane-applied', 'pane-radar', 'pane-drafts', 'pane-prep', 'pane-report'].includes(activePane.id)) {
           switchTab('posts');
         }
       } else {
@@ -1294,6 +1327,8 @@
         // Update Bottom Nav buttons
         document.getElementById('nav-applied').style.display = 'flex';
         document.getElementById('nav-radar').style.display = 'flex';
+        document.getElementById('nav-drafts').style.display = 'flex';
+        document.getElementById('nav-prep').style.display = 'flex';
         document.getElementById('nav-report').style.display = 'flex';
         document.getElementById('nav-posts').style.display = 'none';
         document.getElementById('nav-growth').style.display = 'none';
@@ -1845,14 +1880,23 @@
       document.getElementById('header-sync-status').innerText = 'Fetching latest cloud commits...';
 
       try {
-        const [applied, radar, queue, daemon, logs, audit] = await Promise.allSettled([
+        const [applied, radar, queue, daemon, logs, audit, drafts, prep] = await Promise.allSettled([
           fetchResource('linkedin/jobs/applied_history.json'),
           fetchResource('linkedin/jobs/jobs_radar.json'),
           fetchResource('linkedin/queue/queue_summary.json'),
           fetchResource('linkedin/history/daemon_status.json'),
           fetchResource('linkedin/jobs/auto_apply_log.json'),
-          fetchResource('linkedin/history/weekly_audit_report.json')
+          fetchResource('linkedin/history/weekly_audit_report.json'),
+          fetchResource('linkedin/jobs/email_drafts.json'),
+          fetch('/api/jobs/prep?_t=' + Date.now()).then(r => r.ok ? r.json() : { briefs: [] }).catch(() => ({ briefs: [] }))
         ]);
+
+        if (drafts.status === 'fulfilled' && drafts.value && drafts.value.drafts) {
+          STATE.drafts = drafts.value.drafts;
+        }
+        if (prep.status === 'fulfilled' && prep.value && prep.value.briefs) {
+          STATE.prep = prep.value.briefs;
+        }
 
         if (applied.status === 'fulfilled' && Array.isArray(applied.value)) {
           STATE.applied = applied.value;
@@ -1893,6 +1937,8 @@
 
         renderAppliedJobs();
         renderRadarJobs();
+        renderMobileDrafts();
+        renderMobilePrep();
         renderPosts();
         renderBotLogs();
         renderGrowthAudit();
@@ -1905,6 +1951,98 @@
         document.getElementById('header-sync-status').innerText = 'Sync error &bull; Will retry';
       } finally {
         btn.classList.remove('spinning');
+      }
+    }
+
+    // Render Mobile Outreach Drafts (Contacts + Direct Email Drafts)
+    function renderMobileDrafts() {
+      const box = document.getElementById('mobile-drafts-list');
+      const cnt = document.getElementById('count-drafts-rendered');
+      if (!box) return;
+      const list = STATE.drafts || [];
+      if (cnt) cnt.innerText = list.length;
+      if (!list.length) {
+        box.innerHTML = '<div style="padding:1.25rem;text-align:center;color:var(--text-dim);font-size:0.82rem;">No outreach drafts yet.</div>';
+        return;
+      }
+      const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      box.innerHTML = list.map(d => {
+        const badgeCol = d.confidence === 'EXTRACTED_EMAIL' ? '#10B981' : (d.confidence === 'NAMED_CONTACT' ? '#38BDF8' : '#F59E0B');
+        const allEmails = (d.all_extracted_emails && d.all_extracted_emails.length) ? d.all_extracted_emails : (d.suggested_emails || []);
+        const ccEmails = allEmails.filter(e => e && e.toLowerCase() !== (d.to_email || '').toLowerCase());
+        const mailto = `mailto:${encodeURIComponent(d.to_email || '')}?subject=${encodeURIComponent(d.subject || '')}&body=${encodeURIComponent(d.body || '')}`;
+        const mailtoAll = `mailto:${encodeURIComponent(d.to_email || '')}?subject=${encodeURIComponent(d.subject || '')}&body=${encodeURIComponent(d.body || '')}${ccEmails.length ? '&cc=' + encodeURIComponent(ccEmails.slice(0,8).join(',')) : ''}`;
+        const pills = allEmails.map(em => `<button class="action-link secondary" style="font-size:0.66rem;padding:2px 6px;margin:2px 3px 0 0;cursor:pointer;" onclick="copyText('${esc(em)}')">${esc(em)}</button>`).join('');
+        const fullTxt = `To: ${d.to_email || ''}${ccEmails.length ? '\nCc: ' + ccEmails.join(', ') : ''}\nSubject: ${d.subject || ''}\n\n${d.body || ''}`;
+        return `
+          <div class="job-card" style="padding: 0.9rem; margin-bottom: 0.75rem;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;margin-bottom:0.35rem;">
+              <strong style="font-size:0.86rem;color:#F8FAFC;line-height:1.25;">${esc(d.job_title)}</strong>
+              <span style="font-size:0.65rem;padding:2px 6px;border-radius:4px;border:1px solid ${badgeCol};color:${badgeCol};white-space:nowrap;">${esc((d.language||'en').toUpperCase())} &bull; ${esc(d.status||'DRAFT')}</span>
+            </div>
+            <div style="font-size:0.75rem;color:#94A3B8;margin-bottom:0.35rem;">${esc(d.company)} &bull; ${esc(d.to_name || 'Hiring Team')}</div>
+            <div style="font-size:0.68rem;color:${badgeCol};margin-bottom:0.35rem;">${esc(d.confidence_label || '')}${d.contact_phone ? ' &bull; ' + esc(d.contact_phone) : ''}</div>
+            <div style="margin-bottom:0.5rem;">${pills || `<span style="font-size:0.72rem;color:#64748B;">No public emails found — use Find on LinkedIn</span>`}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <a href="${mailto}" class="action-link primary" style="font-size:0.72rem;padding:0.35rem 0.65rem;">Open Mail</a>
+              ${ccEmails.length ? `<a href="${mailtoAll}" class="action-link secondary" style="font-size:0.72rem;padding:0.35rem 0.65rem;">Mail All (${allEmails.length})</a>` : ''}
+              ${d.linkedin_search_url ? `<a href="${esc(d.linkedin_search_url)}" target="_blank" class="action-link secondary" style="font-size:0.72rem;padding:0.35rem 0.65rem;">Find on LinkedIn</a>` : ''}
+              <a href="/packets/packet_${esc(d.job_id)}.json" class="action-link secondary" style="font-size:0.72rem;padding:0.35rem 0.65rem;">App Kit</a>
+              <button class="action-link secondary" style="font-size:0.72rem;padding:0.35rem 0.65rem;cursor:pointer;" onclick="copyText(${JSON.stringify(fullTxt).replace(/"/g,'&quot;')})">Copy</button>
+              <button class="action-link secondary" style="font-size:0.72rem;padding:0.35rem 0.65rem;cursor:pointer;" onclick="genMobilePrep('${esc(d.job_id)}')">Prep Brief</button>
+            </div>
+            <details style="margin-top:0.55rem;">
+              <summary style="cursor:pointer;font-size:0.72rem;color:#94A3B8;">Preview Email Draft</summary>
+              <pre style="white-space:pre-wrap;font-family:inherit;font-size:0.72rem;color:#CBD5E1;background:#080C14;padding:0.6rem;border-radius:6px;margin-top:0.35rem;border:1px solid #1E293B;">${esc(d.body)}</pre>
+            </details>
+          </div>`;
+      }).join('');
+    }
+
+    // Render Mobile Interview Prep Kit
+    function renderMobilePrep() {
+      const box = document.getElementById('mobile-prep-list');
+      const cnt = document.getElementById('count-prep-rendered');
+      if (!box) return;
+      const list = STATE.prep || [];
+      if (cnt) cnt.innerText = list.length;
+      if (!list.length) {
+        box.innerHTML = '<div style="padding:1.25rem;text-align:center;color:var(--text-dim);font-size:0.82rem;">No prep briefs yet. Tap <strong>Prep Brief</strong> on any Draft card!</div>';
+        return;
+      }
+      const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      box.innerHTML = list.map(b => `
+        <details open class="job-card" style="padding:0.9rem;margin-bottom:0.75rem;">
+          <summary style="cursor:pointer;font-weight:700;font-size:0.86rem;color:#F8FAFC;">${esc(b.company)} — ${esc(b.job_title)}</summary>
+          <div style="font-size:0.75rem;color:#CBD5E1;line-height:1.45;margin-top:0.55rem;">
+            <p style="margin-bottom:0.45rem;"><strong style="color:#38BDF8;">60s Intro:</strong> ${esc(b.self_intro_60s)}</p>
+            <strong style="color:#F8FAFC;">Likely Questions:</strong>
+            <ul style="margin:0.25rem 0 0.5rem 1.1rem;">${(b.likely_questions||[]).map(q => `<li>${esc(q)}</li>`).join('')}</ul>
+            <strong style="color:#F8FAFC;">Project Talking Points:</strong>
+            <ul style="margin:0.25rem 0 0.5rem 1.1rem;">${(b.project_talking_points||[]).map(p => `<li><strong>${esc(p.project)}:</strong> ${esc(p.metric||p.pitch)}</li>`).join('')}</ul>
+            <strong style="color:#F8FAFC;">Ask the Interviewer:</strong>
+            <ul style="margin:0.25rem 0 0 1.1rem;">${(b.questions_to_ask||[]).map(q => `<li>${esc(q)}</li>`).join('')}</ul>
+          </div>
+        </details>`).join('');
+    }
+
+    async function genMobilePrep(jobId) {
+      showToast('Generating Interview Prep Brief...');
+      try {
+        const res = await fetch('/api/jobs/prep/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ job_id: jobId })
+        }).then(r => r.json());
+        if (res.success) {
+          showToast('✓ Prep Brief saved!');
+          await refreshAllData();
+          switchTab('prep');
+        } else {
+          showToast(res.error || 'Could not generate prep brief');
+        }
+      } catch (e) {
+        showToast('Connect to local server to generate new briefs');
       }
     }
 

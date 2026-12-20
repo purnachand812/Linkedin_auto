@@ -71,6 +71,7 @@ try:
     from linkedin.jobs import gmail_drafts_sync
     from linkedin.jobs import interview_prep
     from linkedin.jobs import job_health_and_funnel
+    from linkedin.jobs import hybrid_outreach_runner
 except ImportError:
     job_matcher = None
     resume_tailor = None
@@ -83,6 +84,7 @@ except ImportError:
     gmail_drafts_sync = None
     interview_prep = None
     job_health_and_funnel = None
+    hybrid_outreach_runner = None
 
 
 def load_slop_config():
@@ -303,6 +305,218 @@ def parse_candidate_markdown(file_path):
     }
 
 
+def render_packet_mobile_html(pkt: dict, filename: str) -> str:
+    """Renders an ATS application packet as a clean, mobile-friendly HTML page with tap-to-copy."""
+    from html import escape
+    from urllib.parse import quote
+
+    company = pkt.get("company") or "Company"
+    title = pkt.get("title") or "Role"
+    job_id = str(pkt.get("job_id") or "")
+    apply_url = pkt.get("direct_apply_url") or "#"
+    fields = pkt.get("ats_form_fields") or {}
+    screeners = pkt.get("screener_responses") or {}
+    atts = pkt.get("attachments") or {}
+    cv_url = atts.get("cv_pdf") or atts.get("europass_cv_pdf") or ""
+    cl_url = atts.get("cover_letter_pdf") or atts.get("europass_cover_letter_pdf") or ""
+    recruiter_note = pkt.get("recruiter_outreach_note") or ""
+
+    # Pull matching outreach draft (contact name, email, LinkedIn people search, email body)
+    matched_draft = None
+    if contact_outreach_drafter:
+        try:
+            all_d = contact_outreach_drafter.get_all_drafts().get("drafts", [])
+            matched_draft = next((d for d in all_d if str(d.get("job_id")) == job_id), None)
+        except Exception:
+            pass
+
+    # Pull matching interview prep brief if generated
+    matched_prep = None
+    if interview_prep:
+        try:
+            matched_prep = next((b for b in interview_prep.list_prep_briefs() if str(b.get("job_id")) == job_id), None)
+        except Exception:
+            pass
+
+    field_rows = []
+    for k, v in fields.items():
+        label = k.replace("_", " ").title()
+        val = str(v)
+        field_rows.append(
+            f'<div class="row"><div><div class="lbl">{escape(label)}</div><div class="val">{escape(val)}</div></div>'
+            f'<button class="cp" data-copy="{escape(val)}" onclick="cpBtn(this)">Copy</button></div>'
+        )
+
+    screener_rows = []
+    for q, a in screeners.items():
+        val = str(a)
+        screener_rows.append(
+            f'<div class="row"><div><div class="lbl">{escape(q)}</div><div class="val">{escape(val)}</div></div>'
+            f'<button class="cp" data-copy="{escape(val)}" onclick="cpBtn(this)">Copy</button></div>'
+        )
+
+    draft_html = ""
+    if matched_draft:
+        to_name = matched_draft.get("to_name") or "Hiring Team"
+        to_email = matched_draft.get("to_email") or ""
+        all_emails = matched_draft.get("all_extracted_emails") or matched_draft.get("suggested_emails") or []
+        cc_emails = [e for e in all_emails if e and e.lower() != to_email.lower()]
+        conf_lbl = matched_draft.get("confidence_label") or ""
+        li_search = matched_draft.get("linkedin_search_url") or ""
+        phone = matched_draft.get("contact_phone") or ""
+        subj = matched_draft.get("subject") or ""
+        body = matched_draft.get("body") or ""
+        cc_param = f"&cc={quote(','.join(cc_emails[:8]))}" if cc_emails else ""
+        mailto = f"mailto:{quote(to_email)}?subject={quote(subj)}&body={quote(body)}"
+        mailto_all = f"mailto:{quote(to_email)}?subject={quote(subj)}&body={quote(body)}{cc_param}"
+        email_pills = "".join(
+            f'<button class="cp" style="margin:3px 4px 0 0;font-size:11px;" data-copy="{escape(em)}" onclick="cpBtn(this)">{escape(em)}</button>'
+            for em in all_emails
+        )
+        draft_html = f"""
+        <section class="card">
+          <h2>Outreach Contacts &amp; Email Draft</h2>
+          <div class="sub">{escape(to_name)} &middot; <span class="tag">{escape(conf_lbl)}</span></div>
+          {f'<div class="sub">Primary: <strong>{escape(to_email)}</strong></div>' if to_email else ''}
+          {f'<div class="sub" style="margin-top:6px;">All Organization Emails ({len(all_emails)}):<br>{email_pills}</div>' if all_emails else ''}
+          {f'<div class="sub">Phone: <strong>{escape(phone)}</strong></div>' if phone else ''}
+          <div class="actions">
+            <a class="btn primary" href="{escape(mailto)}">Open Mail</a>
+            {f'<a class="btn" href="{escape(mailto_all)}">Mail All ({len(all_emails)})</a>' if cc_emails else ''}
+            {f'<a class="btn" href="{escape(li_search)}" target="_blank" rel="noopener">Find on LinkedIn</a>' if li_search else ''}
+            <button class="btn" data-copy="{escape('To: ' + to_email + chr(10) + 'Subject: ' + subj + chr(10) + chr(10) + body)}" onclick="cpBtn(this)">Copy Full Email</button>
+          </div>
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer;font-size:13px;color:#8eb2f8;">Preview / Copy Email Body ({escape((matched_draft.get('language') or 'en').upper())})</summary>
+            <pre>{escape(body)}</pre>
+          </details>
+        </section>"""
+
+    prep_html = ""
+    if matched_prep:
+        qs = "".join(f"<li>{escape(q)}</li>" for q in matched_prep.get("likely_questions", []))
+        tps = "".join(
+            f"<li><strong>{escape(p.get('project',''))}:</strong> {escape(p.get('metric') or p.get('pitch',''))}</li>"
+            for p in matched_prep.get("project_talking_points", [])
+        )
+        asks = "".join(f"<li>{escape(q)}</li>" for q in matched_prep.get("questions_to_ask", []))
+        prep_html = f"""
+        <section class="card">
+          <h2>Interview Prep Kit</h2>
+          <div class="sub" style="color:#ededed;"><strong>60s Intro:</strong> {escape(matched_prep.get('self_intro_60s',''))}</div>
+          <h3>Likely Questions</h3><ul>{qs}</ul>
+          <h3>Project Talking Points</h3><ul>{tps}</ul>
+          <h3>Ask the Interviewer</h3><ul>{asks}</ul>
+        </section>"""
+    else:
+        prep_html = f"""
+        <section class="card">
+          <h2>Interview Prep Kit</h2>
+          <div class="sub">No prep brief saved for this role yet.</div>
+          <div class="actions">
+            <button class="btn primary" onclick="genPrep('{escape(job_id)}', this)">Generate Prep Brief</button>
+          </div>
+        </section>"""
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Kit — {escape(company)}</title>
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: #0c0d0f; color: #ededef; padding: 14px; line-height: 1.45; }}
+    .wrap {{ max-width: 720px; margin: 0 auto; }}
+    header {{ margin-bottom: 14px; }}
+    .back {{ color: #8eb2f8; text-decoration: none; font-size: 13px; display: inline-block; margin-bottom: 8px; }}
+    h1 {{ font-size: 19px; font-weight: 700; line-height: 1.25; }}
+    .co {{ color: #9ba1ae; font-size: 14px; margin-top: 2px; }}
+    .card {{ background: #131519; border: 1px solid #23262e; border-radius: 10px; padding: 14px; margin-bottom: 12px; }}
+    h2 {{ font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #ededef; }}
+    h3 {{ font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #9ba1ae; margin: 10px 0 4px; }}
+    .sub {{ font-size: 13px; color: #9ba1ae; margin-bottom: 6px; word-break: break-word; }}
+    .tag {{ background: #1c1f26; border: 1px solid #343944; padding: 1px 6px; border-radius: 5px; font-size: 11px; color: #8eb2f8; }}
+    .actions {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }}
+    .btn {{ display: inline-flex; align-items: center; justify-content: center; padding: 9px 13px; border-radius: 7px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; background: #181b20; color: #ededef; border: 1px solid #343944; }}
+    .btn.primary {{ background: #ededef; color: #0c0d0f; border-color: #ededef; }}
+    .row {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #1e2128; }}
+    .row:first-of-type {{ border-top: none; }}
+    .lbl {{ font-size: 11px; color: #6c7380; }}
+    .val {{ font-size: 13px; color: #ededef; word-break: break-word; }}
+    .cp {{ flex-shrink: 0; padding: 5px 10px; border-radius: 6px; border: 1px solid #343944; background: #181b20; color: #ededef; font-size: 12px; cursor: pointer; }}
+    pre {{ white-space: pre-wrap; font-family: inherit; font-size: 12px; color: #cbd5e1; background: #0f1115; border: 1px solid #23262e; border-radius: 6px; padding: 10px; margin-top: 8px; }}
+    ul {{ margin-left: 18px; font-size: 13px; color: #cbd5e1; }}
+    li {{ margin-bottom: 4px; }}
+    .foot {{ text-align: center; font-size: 12px; color: #6c7380; margin: 16px 0; }}
+    .foot a {{ color: #8eb2f8; text-decoration: none; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="back" href="/mobile">&larr; Back to Mobile Hub</a>
+      <h1>{escape(title)}</h1>
+      <div class="co">{escape(company)} &middot; {escape(pkt.get('portal_source') or '')}</div>
+      <div class="actions">
+        <a class="btn primary" href="{escape(apply_url)}" target="_blank" rel="noopener">Open Job Post ↗</a>
+        {f'<a class="btn" href="{escape(cv_url)}" target="_blank">1-Page CV (PDF)</a>' if cv_url else ''}
+        {f'<a class="btn" href="{escape(cl_url)}" target="_blank">Cover Letter (PDF)</a>' if cl_url else ''}
+      </div>
+    </header>
+
+    {draft_html}
+
+    <section class="card">
+      <h2>Quick LinkedIn DM Note</h2>
+      <pre>{escape(recruiter_note)}</pre>
+      <div class="actions">
+        <button class="btn" data-copy="{escape(recruiter_note)}" onclick="cpBtn(this)">Copy DM Note</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Tap-to-Copy ATS Form Fields</h2>
+      {"".join(field_rows)}
+    </section>
+
+    <section class="card">
+      <h2>Screener Answers</h2>
+      {"".join(screener_rows)}
+    </section>
+
+    {prep_html}
+
+    <div class="foot">
+      <a href="/packets/{escape(filename)}?raw=1">View raw JSON</a> &middot; <a href="/">Desktop Hub</a>
+    </div>
+  </div>
+  <script>
+    function cpBtn(btn) {{
+      const txt = btn.getAttribute('data-copy') || '';
+      navigator.clipboard.writeText(txt).then(() => {{
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = orig, 1200);
+      }});
+    }}
+    async function genPrep(jobId, btn) {{
+      btn.disabled = true; btn.textContent = 'Generating...';
+      try {{
+        const r = await fetch('/api/jobs/prep/generate', {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{ job_id: jobId }})
+        }}).then(x => x.json());
+        if (r.success) location.reload();
+        else {{ btn.textContent = r.error || 'Failed'; btn.disabled = false; }}
+      }} catch (e) {{ btn.textContent = 'Error'; btn.disabled = false; }}
+    }}
+  </script>
+</body>
+</html>"""
+
+
 class EditorialHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(BASE_DIR), **kwargs)
@@ -339,16 +553,34 @@ class EditorialHandler(SimpleHTTPRequestHandler):
                 return
 
         # Pre-Mapped 1-Click ATS Application Packets routing
+        # Renders a clean mobile-friendly HTML Application Kit by default; pass ?raw=1 for JSON.
         if path.startswith("/packets/") or path.startswith("/linkedin/jobs/packets/"):
             filename = path.replace("/linkedin/jobs/packets/", "").replace("/packets/", "")
             file_path = PACKETS_DIR / filename
             if file_path.exists():
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
-                self.end_headers()
-                self.wfile.write(file_path.read_bytes())
-                return
+                qs = parse_qs(parsed.query)
+                if qs.get("raw", ["0"])[0] == "1" or not filename.endswith(".json"):
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                    self.end_headers()
+                    self.wfile.write(file_path.read_bytes())
+                    return
+                try:
+                    pkt = json.loads(file_path.read_text(encoding="utf-8"))
+                    html_page = render_packet_mobile_html(pkt, filename)
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                    self.end_headers()
+                    self.wfile.write(html_page.encode("utf-8"))
+                    return
+                except Exception:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.end_headers()
+                    self.wfile.write(file_path.read_bytes())
+                    return
             else:
                 self.send_error(404, "ATS packet not found")
                 return
@@ -533,6 +765,8 @@ class EditorialHandler(SimpleHTTPRequestHandler):
             self.handle_get_gmail_auth_url()
         elif path == "/api/jobs/gmail/callback":
             self.handle_gmail_oauth_callback(parsed.query)
+        elif path == "/api/jobs/outreach/plan":
+            self.handle_get_outreach_plan()
         elif path == "/api/linkedin/status":
             if publisher:
                 self.send_json(publisher.get_connection_status())
@@ -605,6 +839,8 @@ class EditorialHandler(SimpleHTTPRequestHandler):
             self.handle_post_prep_generate(data)
         elif path == "/api/jobs/health-check":
             self.handle_post_health_check(data)
+        elif path == "/api/jobs/outreach/run":
+            self.handle_post_outreach_run(data)
         elif path == "/api/analytics/sync":
             self.handle_post_analytics_sync(data)
         elif path == "/api/analytics/update-post":
@@ -851,6 +1087,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
 
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
+
     def handle_get_benchmarks(self):
         if BENCHMARKS_FILE.exists():
             try:
@@ -871,6 +1121,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
             self.send_json({"success": True, "result": res})
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
+
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
 
     def handle_get_visuals(self):
         items = []
@@ -1103,6 +1367,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
 
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
+
     def handle_post_analytics_update_post(self, data):
         cid = data.get("candidate_id")
         if cid is None:
@@ -1159,6 +1437,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
             self.send_json({"success": True, "report": report})
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
+
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
 
     def handle_get_analytics(self):
         analytics_file = LINKEDIN_DIR / "history" / "analytics_matrix.json"
@@ -1244,6 +1536,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
 
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
+
     def handle_post_comment_generate(self, data):
         if not comment_engine:
             self.send_json({"success": False, "error": "comment_engine module not loaded"}, 500)
@@ -1267,6 +1573,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
 
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
+
     def handle_post_comment_batch(self, data):
         if not comment_engine:
             self.send_json({"success": False, "error": "comment_engine module not loaded"}, 500)
@@ -1276,6 +1596,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
             self.send_json({"success": True, **res})
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
+
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
 
     def handle_post_daemon_cycle(self, data):
         force = data.get("force_publish", False)
@@ -1327,6 +1661,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
             self.send_json({"success": True, "count": 0})
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
+
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
 
     def handle_get_jobs_applied(self):
         if APPLIED_HISTORY_FILE.exists():
@@ -1396,6 +1744,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
 
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
+
     def handle_get_auto_apply_status(self):
         if not autonomous_job_agent:
             self.send_json({"error": "Autonomous job agent module not loaded"}, 500)
@@ -1429,6 +1791,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
             self.send_json({"success": True, "result": res})
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
+
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
 
     def handle_post_auto_apply_config(self, data):
         if not autonomous_job_agent:
@@ -1477,6 +1853,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
 
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
+
     def handle_post_email_config(self, data):
         if not daily_reporter:
             self.send_json({"error": "Daily reporter not loaded"}, 500)
@@ -1523,6 +1913,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
 
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
+
     def handle_post_email_drafts_update(self, data):
         if not contact_outreach_drafter:
             self.send_json({"error": "Contact outreach drafter module not loaded"}, 500)
@@ -1539,6 +1943,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
             self.send_json({"success": True, "draft": updated})
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
+
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
 
     def handle_post_email_drafts_delete(self, data):
         if not contact_outreach_drafter:
@@ -1607,6 +2025,20 @@ class EditorialHandler(SimpleHTTPRequestHandler):
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
 
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
+
     def handle_get_gmail_status(self):
         if not gmail_drafts_sync:
             self.send_json({"error": "Gmail sync module not loaded"}, 500)
@@ -1655,6 +2087,36 @@ class EditorialHandler(SimpleHTTPRequestHandler):
             self.send_json(res, 200 if res.get("success") else 400)
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, 500)
+
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+
+    def handle_get_outreach_plan(self):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        self.send_json(hybrid_outreach_runner.build_hybrid_plan())
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
+
+
+    def handle_post_outreach_run(self, data):
+        if not hybrid_outreach_runner:
+            self.send_json({"error": "Hybrid outreach runner not loaded"}, 500)
+            return
+        dry_run = bool(data.get("dry_run", True))
+        force_hours = bool(data.get("force_hours", False))
+        self.send_json(hybrid_outreach_runner.run_hybrid_batch(dry_run=dry_run, force_hours=force_hours))
 
 
 def run():

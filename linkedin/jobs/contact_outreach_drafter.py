@@ -24,7 +24,19 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote_plus, urlparse
 
+import sys
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+try:
+    from linkedin.jobs import org_email_finder
+except ImportError:
+    try:
+        import org_email_finder
+    except ImportError:
+        org_email_finder = None
+
 JOBS_DIR = BASE_DIR / "linkedin" / "jobs"
 RADAR_FILE = JOBS_DIR / "jobs_radar.json"
 PROFILE_FILE = JOBS_DIR / "profile_master.json"
@@ -157,10 +169,11 @@ def _clean_person_name(raw: str) -> str:
     return cleaned
 
 
-def extract_contact_info(job: dict) -> dict:
+def extract_contact_info(job: dict, crawl_org_site: bool = True) -> dict:
     """
-    Extracts real contact info from the job payload/description where available,
-    plus suggests fallback recruiting email & LinkedIn people search URL.
+    Extracts ALL publicly published contact emails from the job posting AND
+    the company's official public pages (/karriere, /careers, /kontakt, /impressum, etc.),
+    plus suggests fallback recruiting emails & LinkedIn people search URL.
     """
     text = f"{job.get('full_description', '')}\n{job.get('description', '')}"
     company = (job.get("company") or "the company").strip()
@@ -173,12 +186,29 @@ def extract_contact_info(job: dict) -> dict:
 
     # 2. Extract emails from description
     found_emails = []
+    email_details = []
     for match in EMAIL_REGEX.findall(text):
         if _is_valid_outreach_email(match) and match.lower() not in [x.lower() for x in found_emails]:
-            found_emails.append(match)
+            found_emails.append(match.lower())
     if explicit_email and _is_valid_outreach_email(explicit_email):
         if explicit_email.lower() not in [x.lower() for x in found_emails]:
-            found_emails.insert(0, explicit_email)
+            found_emails.insert(0, explicit_email.lower())
+
+    discovered_domain = ""
+    if crawl_org_site and org_email_finder:
+        try:
+            org_res = org_email_finder.discover_all_org_emails(
+                company=company,
+                job_url=job_url,
+                extra_text=text,
+            )
+            discovered_domain = org_res.get("domain") or ""
+            email_details = org_res.get("emails") or []
+            for em in org_res.get("email_list") or []:
+                if em.lower() not in [x.lower() for x in found_emails]:
+                    found_emails.append(em.lower())
+        except Exception as e:
+            print(f"[ORG EMAIL WARN] {company}: {e}")
 
     # 3. Extract named contact / hiring manager / team lead
     contact_name = explicit_name
@@ -203,7 +233,7 @@ def extract_contact_info(job: dict) -> dict:
             phones.append(norm)
 
     # 5. Domain inference for suggested recruiting email(s)
-    domain = _guess_company_domain(company, job_url)
+    domain = discovered_domain or _guess_company_domain(company, job_url)
     suggested_emails = []
     if found_emails:
         suggested_emails = list(found_emails)
@@ -225,7 +255,7 @@ def extract_contact_info(job: dict) -> dict:
     if found_emails:
         confidence = "EXTRACTED_EMAIL"
         primary_email = found_emails[0]
-        confidence_label = "Direct Email Extracted"
+        confidence_label = f"{len(found_emails)} Verified Public Email(s)" if len(found_emails) > 1 else "Direct Email Extracted"
     elif contact_name:
         confidence = "NAMED_CONTACT"
         primary_email = suggested_emails[0] if suggested_emails else ""
@@ -256,7 +286,8 @@ def extract_contact_info(job: dict) -> dict:
         "contact_role": contact_role or "Hiring Manager / Talent Acquisition",
         "to_email": primary_email,
         "all_extracted_emails": found_emails,
-        "suggested_emails": suggested_emails[:4],
+        "suggested_emails": suggested_emails[:15],
+        "email_details": email_details[:15],
         "phone": phones[0] if phones else "",
         "confidence": confidence,
         "confidence_label": confidence_label,
@@ -337,118 +368,60 @@ def build_email_draft(job: dict, profile: dict, contact: dict, language: str = "
 
     title = (job.get("title") or "Data Science / ML Role").strip()
     company = (job.get("company") or "your company").strip()
-    job_location = (job.get("location") or "Berlin, Germany").strip()
-    work_type = (job.get("work_type") or "Werkstudent / Internship").strip()
     job_url = (job.get("job_url") or job.get("url") or "").strip()
-    tech_stack = job.get("tech_stack") or ["Python", "SQL", "Machine Learning"]
-    tech_str = ", ".join(tech_stack[:6])
-    jd_summary = _summarize_jd(job)
+    # Always default to crisp, natural English unless the user explicitly toggles DE
     detected_lang = detect_job_language(job)
-    use_lang = detected_lang if language == "auto" else language
+    use_lang = "en" if language == "auto" else language
 
-    # Education / Course info
     edu_list = profile.get("education", [])
     msc = edu_list[0] if edu_list else {}
-    msc_degree = msc.get("degree", "MSc Data Science")
+    msc_degree = msc.get("degree", "M.Sc. Data Science, AI & Digital Business")
     msc_school = msc.get("institution", "GISMA University of Applied Sciences")
-    msc_loc = msc.get("location", "Berlin, Germany")
-    msc_year = msc.get("year", "2025 – Present")
-    ds_modules = msc.get("module_pillars", {}).get("data_science_and_ai", [])
-    modules_str = ", ".join(ds_modules[:5]) if ds_modules else "AI & Machine Learning, Methods of Prediction, Big Data Analytics, Data Visualisation"
-
-    btech_line = ""
-    if len(edu_list) > 1:
-        btech = edu_list[1]
-        btech_line = f" (following my {btech.get('degree', 'B.Tech in Computer Science')} from {btech.get('institution', '')})"
-
-    # Relevant projects (include all verified projects, sorted most-relevant first)
-    projects = _select_relevant_projects(profile, job, limit=6)
-    project_lines = []
-    for p in projects:
-        techs = ", ".join(p.get("technologies", []))
-        project_lines.append(
-            f"- {p.get('name')} ({techs}): {p.get('description')} Impact: {p.get('impact')}"
-        )
-    projects_block = "\n".join(project_lines)
+    msc_year = "Expected 2028" if "2028" in str(msc.get("year", "")) else msc.get("year", "Expected 2028")
 
     # Greeting
     to_name = contact.get("to_name", "")
     is_named = contact.get("confidence") in ("EXTRACTED_EMAIL", "NAMED_CONTACT") and "Recruiting" not in to_name and "Team" not in to_name
+    first_name = to_name.split()[0] if is_named and to_name.split() else ""
 
     if use_lang == "de":
-        greeting = f"Sehr geehrte(r) {to_name}," if is_named else f"Sehr geehrtes {company} Recruiting-Team,"
-        subject = f"Bewerbung / Anfrage: {title} | {preferred_name} ({msc_degree}, Berlin)"
+        greeting = f"Hallo {first_name}," if first_name else f"Hallo {company}-Team,"
+        subject = f"{title} - {preferred_name}"
+        ref_line = f"\nStellenanzeige: {job_url}" if job_url else ""
         body = f"""{greeting}
 
-mein Name ist {full_name} ({preferred_name}) und ich bin Data Science & ML Masterstudent in {location}. Mit großem Interesse habe ich Ihre Ausschreibung für die Position {title} ({work_type}) bei {company} ({job_location}) gelesen.
+ich bewerbe mich für die Position {title} bei {company}.{ref_line}
 
-Studium & Arbeitserlaubnis:
-Ich studiere aktuell {msc_degree} an der {msc_school}, {msc_loc} ({msc_year}){btech_line}. Zu meinen Schwerpunkten zählen {modules_str}. Ich wohne in Berlin und besitze die volle Werkstudenten-Arbeitserlaubnis (bis 20 Std./Woche im Semester, 40 Std./Woche in den Semesterferien; kein Visum-Sponsoring erforderlich). Englisch: B2, Deutsch: A2 (aktiv im Ausbau in Berlin).
+Ich studiere aktuell {msc_degree} an der {msc_school} in Berlin ({msc_year}) und darf als Werkstudent/Praktikant ohne Visum-Sponsoring sofort in Berlin arbeiten. Meinen kompakten 1-seitigen Lebenslauf und mein Anschreiben habe ich direkt angehängt.
 
-Bezug zur Stellenbeschreibung:
-Aus der Ausschreibung ({job_url or title}):
-"{jd_summary}"
-Passende Schwerpunkte: {tech_str}.
-Praktische Erfahrung konnte ich als Software & Data Engineering Intern bei Crack-ED (15+ SQL-Abfragen + Redis-Caching für 60% geringere API-Latenz, Dashboards für 10.000+ Studierende) sowie als Data Science & ML Intern bei Innomatics Research Labs (NLP-Chatbot mit 87% Intent-Genauigkeit über 50.000+ Datensätze) sammeln.
+Kleiner Hinweis: Auf diese Stelle habe ich mein eigenes Projekt Linkedin_auto genutzt (https://github.com/purnachand812/Linkedin_auto) — es sucht passende Berliner Daten-/KI-Stellen, erstellt einen angepassten Lebenslauf und bereitet Kontakte vor. Jede Nachricht prüfe ich selbst vor dem Versand.
 
-Relevante Projekte:
-{projects_block}
+Ich freue mich über eine kurze Rückmeldung.
 
-Portfolio & Links:
-- Portfolio: {portfolio_url}
-- GitHub: {github_url}
-- LinkedIn: {linkedin_url}
-
-Kontakt:
-- Name: {full_name}
-- E-Mail: {email}
-- Telefon: {phone}
-- Standort: {location}
-
-Meinen aktuellen Europass-Lebenslauf und ein passendes Anschreiben sende ich Ihnen sehr gerne zu. Ich freue mich über eine kurze Rückmeldung oder ein Kennenlerngespräch.
-
-Mit freundlichen Grüßen
+Viele Grüße
 {preferred_name}
-{msc_degree}, {msc_school}
 {phone} | {email}
-{linkedin_url} | {github_url}"""
+Portfolio: {portfolio_url}
+LinkedIn: {linkedin_url} | GitHub: {github_url}"""
     else:
-        greeting = f"Dear {to_name}," if is_named else f"Dear {company} Hiring Team,"
-        subject = f"Application Inquiry: {title} | {preferred_name} ({msc_degree}, Berlin)"
+        greeting = f"Hi {first_name}," if first_name else f"Hi {company} Team,"
+        subject = f"{title} - {preferred_name}"
+        ref_line = f" ({job_url})" if job_url else ""
         body = f"""{greeting}
 
-My name is {full_name} ({preferred_name}), and I am a Data Science & ML engineer based in {location}. I am writing to introduce myself regarding the {title} ({work_type}) opportunity at {company} ({job_location}).
+I came across your {title} opening at {company}{ref_line} and wanted to reach out directly.
 
-Current Course & Background:
-I am currently pursuing my {msc_degree} at {msc_school}, {msc_loc} ({msc_year}){btech_line}. My core coursework includes {modules_str}. I am resident in Berlin with full Werkstudent / student work eligibility (up to 20 hrs/week during the semester, 40 hrs/week during breaks; no visa sponsorship required). English: B2 (professional working proficiency), German: A2 (actively improving in Berlin).
+I am currently doing my {msc_degree} at {msc_school} in Berlin ({msc_year}), with hands-on internship experience in Python, ML pipelines, and SQL/Redis optimization. I am already based in Berlin with full Werkstudent and internship work rights (no sponsorship needed).
 
-Role & Job Description Fit:
-Based on the posting ({job_url or title}):
-"{jd_summary}"
-Key alignment areas: {tech_str}.
-Previously, I completed internships at Crack-ED (Software & Data Engineering Intern: optimized 15+ SQL queries + Redis caching for 60% lower API latency, built dashboards for 10,000+ students) and Innomatics Research Labs (Data Science & ML Intern: NLP healthcare chatbot with 87% intent accuracy across 50,000+ records).
+Full disclosure with a small personal touch: I actually discovered this role, tailored my 1-page CV, and prepared this draft using my own open-source project, Linkedin_auto (https://github.com/purnachand812/Linkedin_auto). I review every email myself before sending - no blind spam.
 
-Projects Built So Far:
-{projects_block}
+I have attached my 1-page CV and cover letter so I won't repeat the details here. Happy to have a quick chat whenever it suits you.
 
-Portfolio & Links:
-- Portfolio: {portfolio_url}
-- GitHub: {github_url}
-- LinkedIn: {linkedin_url}
-
-Contact Details:
-- Name: {full_name}
-- Email: {email}
-- Phone: {phone}
-- Location: {location}
-
-I have prepared a tailored Europass CV and cover letter for this position and would be glad to share them or have a brief chat at your convenience.
-
-Best regards,
+Best,
 {preferred_name}
-{msc_degree}, {msc_school}
 {phone} | {email}
-{linkedin_url} | {github_url}"""
+Portfolio: {portfolio_url}
+LinkedIn: {linkedin_url} | GitHub: {github_url}"""
 
     now_iso = datetime.now().isoformat()
     job_id = str(job.get("id", f"job-{abs(hash(company + title))}"))
@@ -458,16 +431,16 @@ Best regards,
         "job_id": job_id,
         "job_title": title,
         "company": company,
-        "location": job_location,
-        "work_type": work_type,
+        "location": (job.get("location") or "Berlin, Germany").strip(),
+        "work_type": (job.get("work_type") or "Werkstudent / Internship").strip(),
         "language": use_lang,
         "detected_language": detected_lang,
         "portal_source": job.get("portal_source", "JOB_RADAR"),
         "portal_name": job.get("portal_name", "Job Radar"),
         "match_score": job.get("match_score", 0),
         "job_url": job_url,
-        "resume_url": job.get("resume_url", ""),
-        "cover_letter_url": job.get("cover_letter_url", ""),
+        "resume_url": job.get("resume_url", f"/resumes/resume_{job_id}.pdf"),
+        "cover_letter_url": job.get("cover_letter_url", f"/resumes/cover_letter_{job_id}.pdf"),
         "to_name": contact["to_name"],
         "contact_role": contact["contact_role"],
         "to_email": contact["to_email"],
@@ -749,6 +722,12 @@ def delete_draft(draft_id: str) -> bool:
 
 
 if __name__ == "__main__":
+    import sys
+    force = "--crawl-all" in sys.argv or "--force" in sys.argv
     radar_data = load_json(RADAR_FILE, {"jobs": []})
-    result = sync_drafts_for_jobs(radar_data.get("jobs", []), force_regenerate=False)
+    result = sync_drafts_for_jobs(radar_data.get("jobs", []), force_regenerate=force)
     print(f"Summary: {result['counts']}")
+    for dr in result["drafts"]:
+        ems = dr.get("all_extracted_emails") or []
+        if ems:
+            print(f"  [{len(ems):2d}] {dr['company'][:32]:32s} -> {', '.join(ems[:6])}")

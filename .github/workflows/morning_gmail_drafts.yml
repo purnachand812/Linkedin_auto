@@ -1,0 +1,53 @@
+name: Morning Gmail Outreach Drafts (08:00 CET)
+
+on:
+  schedule:
+    # Runs daily at 07:00 UTC (08:00 CET / 09:00 CEST Berlin time)
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-morning-drafts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run Morning Gmail Drafter (Zero Auto-Send)
+        env:
+          GMAIL_CLIENT_SECRET_JSON: ${{ secrets.GMAIL_CLIENT_SECRET_JSON }}
+          GMAIL_TOKEN_JSON: ${{ secrets.GMAIL_TOKEN_JSON }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MAX_MORNING_DRAFTS: '8'
+        run: |
+          python -u linkedin/jobs/morning_gmail_drafter.py
+
+      - name: Commit updated draft log & generated 1-page CVs
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Antigravity Morning Drafter"
+          git add linkedin/jobs/email_drafts.json linkedin/jobs/gmail_draft_log.json linkedin/jobs/resumes/
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "Auto: morning Gmail drafts & 1-page CVs [skip ci]"
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break || sleep 5
+            done
+          fi

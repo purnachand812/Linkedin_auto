@@ -62,7 +62,7 @@
     },
     "student_enrollment": {
       "keywords": ["enrolled student", "immatrikuliert", "university enrollment", "werkstudent status", "master student"],
-      "answer": "Yes (Enrolled M.Sc. Data Science Student at GISMA Berlin)",
+      "answer": "Yes (M.Sc. Data Science, AI & Digital Business, GISMA Berlin, Expected 2028)",
       "detail": "Currently enrolled full-time Master's student in Berlin eligible for Werkstudent employment (20 hrs/wk semester, 40 hrs/wk breaks)."
     },
     "driving_license": {
