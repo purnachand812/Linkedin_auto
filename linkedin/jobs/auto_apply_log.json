@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "15:22:50",
-      "datetime": "2026-11-28T15:22:50.024822",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
       "timestamp": "21:29:18",
       "datetime": "2026-12-19T21:29:18.591974",
       "level": "INFO",
@@ -359,6 +353,12 @@
       "datetime": "2026-12-20T00:17:54.150387",
       "level": "SUCCESS",
       "message": "Application confirmed & tracked with downloadable PDFs for getmomo."
+    },
+    {
+      "timestamp": "00:19:10",
+      "datetime": "2026-12-20T00:19:10.664754",
+      "level": "INFO",
+      "message": "Daily quota reached (5/5). Standing by until tomorrow."
     }
   ]
 }
