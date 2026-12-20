@@ -2,9 +2,17 @@
   "pushed_keys": [
     "job-ba-10001_1003467890_S::karriere@verti.de",
     "job-ba-10001_1003467890_S::service@verti.de",
+    "job-ba-12465_1646596_1_S::recruiting@siemens.com",
+    "job-ba-12811_2383886_S::recruiting@hmsanalyticalsoftware.com",
     "job-ba-13151_1663584_1_S::eberhardv.lobenstein@mercedes-benz.com",
+    "job-ba-14922_149662_S::ira.singh@medicover.de",
+    "job-ba-15356_44631128_1214_S::recruiting@ottobockcokgaa.com",
     "job-ba-15794_469209_49013_1_S::career@deloitte.de",
+    "job-ba-15986_REF295908C_51a1ca9_S::juan.orozco@robert.de",
+    "job-ba-16470_44636055_1216_S::recruiting@telefnicaco.com",
+    "job-gh-solarisbank-8899705002::recruiting@solaris.com",
     "job-linkedin-4499973157::info@getmomo.de",
+    "job-linkedin-4500944072::kontakt@pflegia.de",
     "job-linkedin-4502579875::ebi-personal@vimerox.de",
     "job-linkedin-4502579875::zentrale@vimerox.de",
     "job-linkedin-4502806045::info@hypofriend.de"
@@ -65,6 +73,62 @@
       "to_email": "info@getmomo.de",
       "gmail_draft_id": "r-1193257337293290930",
       "created_at": "2026-12-20T00:24:42.610278"
+    },
+    {
+      "key": "job-linkedin-4500944072::kontakt@pflegia.de",
+      "company": "Pflegia",
+      "to_email": "kontakt@pflegia.de",
+      "gmail_draft_id": "r4795007869227218460",
+      "created_at": "2026-12-20T13:03:09.543140"
+    },
+    {
+      "key": "job-ba-15986_REF295908C_51a1ca9_S::juan.orozco@robert.de",
+      "company": "Robert Bosch GmbH",
+      "to_email": "juan.orozco@robert.de",
+      "gmail_draft_id": "r2825952458666429979",
+      "created_at": "2026-12-20T13:03:11.271244"
+    },
+    {
+      "key": "job-ba-14922_149662_S::ira.singh@medicover.de",
+      "company": "Medicover GmbH",
+      "to_email": "ira.singh@medicover.de",
+      "gmail_draft_id": "r-1476801525206880219",
+      "created_at": "2026-12-20T13:03:12.823122"
+    },
+    {
+      "key": "job-ba-12811_2383886_S::recruiting@hmsanalyticalsoftware.com",
+      "company": "HMS Analytical Software GmbH",
+      "to_email": "recruiting@hmsanalyticalsoftware.com",
+      "gmail_draft_id": "r2038943346809238947",
+      "created_at": "2026-12-20T13:03:14.375346"
+    },
+    {
+      "key": "job-ba-15356_44631128_1214_S::recruiting@ottobockcokgaa.com",
+      "company": "Ottobock SE & Co. KGaA",
+      "to_email": "recruiting@ottobockcokgaa.com",
+      "gmail_draft_id": "r-7200566711566748856",
+      "created_at": "2026-12-20T13:03:15.966568"
+    },
+    {
+      "key": "job-ba-12465_1646596_1_S::recruiting@siemens.com",
+      "company": "Siemens AG",
+      "to_email": "recruiting@siemens.com",
+      "gmail_draft_id": "r5552264861179529404",
+      "created_at": "2026-12-20T13:03:17.573595"
+    },
+    {
+      "key": "job-ba-16470_44636055_1216_S::recruiting@telefnicaco.com",
+      "company": "Telefónica Germany GmbH & Co. OHG",
+      "to_email": "recruiting@telefnicaco.com",
+      "gmail_draft_id": "r-5241565791503045416",
+      "created_at": "2026-12-20T13:03:19.147618"
+    },
+    {
+      "key": "job-gh-solarisbank-8899705002::recruiting@solaris.com",
+      "company": "Solaris SE",
+      "to_email": "recruiting@solaris.com",
+      "gmail_draft_id": "r-2567278699335003620",
+      "created_at": "2026-12-20T13:03:20.758088"
     }
   ]
 }
