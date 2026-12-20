@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "21:29:23",
-      "datetime": "2026-12-19T21:29:23.082992",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 10 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "21:29:23",
       "datetime": "2026-12-19T21:29:23.083624",
       "level": "INFO",
       "message": "Initiating autonomous application: 'Werkstudent*in Retailsteuerung Neufahrzeuge' at Mercedes-Benz Group AG (ID: job-ba-13151_1663584_1_S)"
@@ -357,6 +351,12 @@
     {
       "timestamp": "05:26:46",
       "datetime": "2026-12-20T05:26:46.990488",
+      "level": "INFO",
+      "message": "Daily quota reached (5/5). Standing by until tomorrow."
+    },
+    {
+      "timestamp": "10:59:42",
+      "datetime": "2026-12-20T10:59:42.473170",
       "level": "INFO",
       "message": "Daily quota reached (5/5). Standing by until tomorrow."
     }
