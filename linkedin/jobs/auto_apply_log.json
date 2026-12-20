@@ -2,18 +2,6 @@
   "entries": [
     {
       "timestamp": "21:29:25",
-      "datetime": "2026-12-19T21:29:25.098770",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-12811_2399696_S.pdf"
-    },
-    {
-      "timestamp": "21:29:25",
-      "datetime": "2026-12-19T21:29:25.099723",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "21:29:25",
       "datetime": "2026-12-19T21:29:25.108410",
       "level": "SUCCESS",
       "message": "Application confirmed & tracked with downloadable PDFs for Materna Information & Communications SE."
@@ -357,6 +345,18 @@
     {
       "timestamp": "22:55:21",
       "datetime": "2026-12-20T22:55:21.491335",
+      "level": "SUCCESS",
+      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
+    },
+    {
+      "timestamp": "22:57:16",
+      "datetime": "2026-12-20T22:57:16.390754",
+      "level": "INFO",
+      "message": "Daily quota reached (5/5). Standing by until tomorrow."
+    },
+    {
+      "timestamp": "22:57:16",
+      "datetime": "2026-12-20T22:57:16.392098",
       "level": "SUCCESS",
       "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
     }
