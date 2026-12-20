@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "21:29:23",
-      "datetime": "2026-12-19T21:29:23.083624",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Werkstudent*in Retailsteuerung Neufahrzeuge' at Mercedes-Benz Group AG (ID: job-ba-13151_1663584_1_S)"
-    },
-    {
-      "timestamp": "21:29:23",
       "datetime": "2026-12-19T21:29:23.084606",
       "level": "SUCCESS",
       "message": "Tailored Europass CV & PDF generated: resume_job-ba-13151_1663584_1_S.pdf"
@@ -357,6 +351,12 @@
     {
       "timestamp": "10:59:42",
       "datetime": "2026-12-20T10:59:42.473170",
+      "level": "INFO",
+      "message": "Daily quota reached (5/5). Standing by until tomorrow."
+    },
+    {
+      "timestamp": "15:58:34",
+      "datetime": "2026-12-20T15:58:34.733433",
       "level": "INFO",
       "message": "Daily quota reached (5/5). Standing by until tomorrow."
     }
