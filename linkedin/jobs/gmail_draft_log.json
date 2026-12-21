@@ -2,15 +2,23 @@
   "pushed_keys": [
     "job-ba-10001_1003467890_S::karriere@verti.de",
     "job-ba-10001_1003467890_S::service@verti.de",
+    "job-ba-10001_1004053751_S::recruiting@bearingpoint.com",
+    "job-ba-10001_1004076323_S::recruiting@aconiumhauptsitzberlin.com",
     "job-ba-12465_1646596_1_S::recruiting@siemens.com",
+    "job-ba-12465_1656071_1_S::recruiting@siemens.com",
     "job-ba-12811_2383886_S::recruiting@hmsanalyticalsoftware.com",
+    "job-ba-12811_2399696_S::recruiting@materna.de",
     "job-ba-13151_1663584_1_S::eberhardv.lobenstein@mercedes-benz.com",
     "job-ba-14922_149662_S::ira.singh@medicover.de",
     "job-ba-15356_44631128_1214_S::recruiting@ottobockcokgaa.com",
+    "job-ba-15548_1654642_1_S::recruiting@eyconsulting.com",
     "job-ba-15794_469209_49013_1_S::career@deloitte.de",
     "job-ba-15986_REF295908C_51a1ca9_S::juan.orozco@robert.de",
     "job-ba-16470_44636055_1216_S::recruiting@telefnicaco.com",
+    "job-ba-18989_988999004_S::recruiting@pricewaterhousecooperswpg.com",
     "job-gh-solarisbank-8899705002::recruiting@solaris.com",
+    "job-gh-wolt-8405424::recruiting@wolt.de",
+    "job-gh-wolt-8500719::recruiting@wolt.de",
     "job-linkedin-4499973157::info@getmomo.de",
     "job-linkedin-4500944072::kontakt@pflegia.de",
     "job-linkedin-4502579875::ebi-personal@vimerox.de",
@@ -129,6 +137,62 @@
       "to_email": "recruiting@solaris.com",
       "gmail_draft_id": "r-2567278699335003620",
       "created_at": "2026-12-20T13:03:20.758088"
+    },
+    {
+      "key": "job-ba-15548_1654642_1_S::recruiting@eyconsulting.com",
+      "company": "EY Consulting GmbH",
+      "to_email": "recruiting@eyconsulting.com",
+      "gmail_draft_id": "r4262197161798789443",
+      "created_at": "2026-12-21T16:39:20.717692"
+    },
+    {
+      "key": "job-ba-12465_1656071_1_S::recruiting@siemens.com",
+      "company": "Siemens AG",
+      "to_email": "recruiting@siemens.com",
+      "gmail_draft_id": "r-3716619969149650237",
+      "created_at": "2026-12-21T16:39:22.654359"
+    },
+    {
+      "key": "job-ba-10001_1004076323_S::recruiting@aconiumhauptsitzberlin.com",
+      "company": "aconium GmbH Hauptsitz Berlin",
+      "to_email": "recruiting@aconiumhauptsitzberlin.com",
+      "gmail_draft_id": "r-9026685987348618180",
+      "created_at": "2026-12-21T16:39:24.268202"
+    },
+    {
+      "key": "job-ba-18989_988999004_S::recruiting@pricewaterhousecooperswpg.com",
+      "company": "PricewaterhouseCoopers GmbH WPG",
+      "to_email": "recruiting@pricewaterhousecooperswpg.com",
+      "gmail_draft_id": "r-4218751310601922692",
+      "created_at": "2026-12-21T16:39:25.901240"
+    },
+    {
+      "key": "job-ba-12811_2399696_S::recruiting@materna.de",
+      "company": "Materna Information & Communications SE",
+      "to_email": "recruiting@materna.de",
+      "gmail_draft_id": "r-3218676783288915429",
+      "created_at": "2026-12-21T16:39:27.497283"
+    },
+    {
+      "key": "job-ba-10001_1004053751_S::recruiting@bearingpoint.com",
+      "company": "BearingPoint  GmbH",
+      "to_email": "recruiting@bearingpoint.com",
+      "gmail_draft_id": "r2122456663907022074",
+      "created_at": "2026-12-21T16:39:29.213254"
+    },
+    {
+      "key": "job-gh-wolt-8500719::recruiting@wolt.de",
+      "company": "Wolt BerlinTech",
+      "to_email": "recruiting@wolt.de",
+      "gmail_draft_id": "r4056884003602091506",
+      "created_at": "2026-12-21T16:39:30.790234"
+    },
+    {
+      "key": "job-gh-wolt-8405424::recruiting@wolt.de",
+      "company": "Wolt BerlinTech",
+      "to_email": "recruiting@wolt.de",
+      "gmail_draft_id": "r264166958093918080",
+      "created_at": "2026-12-21T16:39:32.471576"
     }
   ]
 }
