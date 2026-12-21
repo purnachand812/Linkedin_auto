@@ -1,6 +1,6 @@
 {
   "packet_id": "packet_job-ba-10001_1004053751_S",
-  "generated_at": "2026-11-23T12:56:52.304157",
+  "generated_at": "2026-12-21T01:47:33.530015",
   "job_id": "job-ba-10001_1004053751_S",
   "company": "BearingPoint  GmbH",
   "title": "Praktikant / Werkstudent Agentic AI (m/w/d)",
@@ -13,10 +13,11 @@
     "email": "purnachand0812@gmail.com",
     "phone": "+49 15511064761",
     "city": "Berlin, Germany",
+    "portfolio_url": "https://purnachanddandu.netlify.app/",
     "linkedin_url": "https://linkedin.com/in/purnachanddandu",
     "github_url": "https://github.com/purnachand812",
     "university": "GISMA University of Applied Sciences, Berlin",
-    "degree": "M.Sc. in Data Science (EQF Level 7)"
+    "degree": "M.Sc. Data Science, AI & Digital Business (Expected 2028)"
   },
   "screener_responses": {
     "Are you legally authorized to work in Germany?": "Yes",
@@ -30,8 +31,10 @@
     "Do you have a valid driving licence?": "No"
   },
   "attachments": {
+    "cv_pdf": "/resumes/resume_job-ba-10001_1004053751_S.pdf",
+    "cover_letter_pdf": "/resumes/cover_letter_job-ba-10001_1004053751_S.pdf",
     "europass_cv_pdf": "/resumes/resume_job-ba-10001_1004053751_S.pdf",
     "europass_cover_letter_pdf": "/resumes/cover_letter_job-ba-10001_1004053751_S.pdf"
   },
-  "recruiter_outreach_note": "Hi Hiring Team, I saw BearingPoint  GmbH's opening for Praktikant / Werkstudent Agentic AI (m/w/d) in Berlin 10557, Germany. I am an MSc Data Science student based in Berlin (GISMA University) researching hallucination attribution in multi-step LLM agent trajectories. I have hands-on experience building Python ML pipelines, SQL/Redis backends, and typed FastAPI agent services, with full German Werkstudent work authorization. I submitted my application and would be glad to connect."
+  "recruiter_outreach_note": "Hi Hiring Team, I saw BearingPoint  GmbH's opening for Praktikant / Werkstudent Agentic AI (m/w/d) in Berlin 10557, Germany. I am pursuing my M.Sc. Data Science, AI & Digital Business at GISMA University Berlin (Expected 2028), with internship experience cutting API latency by 60% via SQL/Redis at Crack-ED and building an NLP chatbot at 87% intent accuracy at Innomatics. I have full Werkstudent & Internship work authorization in Germany (no sponsorship needed) and would be glad to connect. Portfolio: https://purnachanddandu.netlify.app/"
 }

@@ -1,42 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "21:29:25",
-      "datetime": "2026-12-19T21:29:25.108410",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for Materna Information & Communications SE."
-    },
-    {
-      "timestamp": "21:29:27",
-      "datetime": "2026-12-19T21:29:27.109415",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Werkstudent (mwd) Software Development, Data & AI,Heidelberg,Berlin,Ulm' at HMS Analytical Software GmbH (ID: job-ba-12811_2383886_S)"
-    },
-    {
-      "timestamp": "21:29:27",
-      "datetime": "2026-12-19T21:29:27.111035",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-ba-12811_2383886_S.pdf"
-    },
-    {
-      "timestamp": "21:29:27",
-      "datetime": "2026-12-19T21:29:27.111807",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-12811_2383886_S.pdf"
-    },
-    {
-      "timestamp": "21:29:27",
-      "datetime": "2026-12-19T21:29:27.112689",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "21:29:27",
-      "datetime": "2026-12-19T21:29:27.121243",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for HMS Analytical Software GmbH."
-    },
-    {
       "timestamp": "21:29:29",
       "datetime": "2026-12-19T21:29:29.122272",
       "level": "INFO",
@@ -359,6 +323,42 @@
       "datetime": "2026-12-20T22:57:16.392098",
       "level": "SUCCESS",
       "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
+    },
+    {
+      "timestamp": "01:47:33",
+      "datetime": "2026-12-21T01:47:33.524172",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 1 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "01:47:33",
+      "datetime": "2026-12-21T01:47:33.524678",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Praktikant / Werkstudent Agentic AI (m/w/d)' at BearingPoint  GmbH (ID: job-ba-10001_1004053751_S)"
+    },
+    {
+      "timestamp": "01:47:33",
+      "datetime": "2026-12-21T01:47:33.526098",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-ba-10001_1004053751_S.pdf"
+    },
+    {
+      "timestamp": "01:47:33",
+      "datetime": "2026-12-21T01:47:33.526831",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-10001_1004053751_S.pdf"
+    },
+    {
+      "timestamp": "01:47:33",
+      "datetime": "2026-12-21T01:47:33.527755",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "01:47:33",
+      "datetime": "2026-12-21T01:47:33.536394",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for BearingPoint  GmbH."
     }
   ]
 }

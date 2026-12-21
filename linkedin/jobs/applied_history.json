@@ -1,5 +1,25 @@
 [
   {
+    "job_id": "job-ba-10001_1004053751_S",
+    "title": "Praktikant / Werkstudent Agentic AI (m/w/d)",
+    "company": "BearingPoint  GmbH",
+    "location": "Berlin 10557, Germany",
+    "salary_range": "\u20ac16 - \u20ac22 / hr",
+    "match_score": 97,
+    "applied_at": "2026-12-21T01:47:33.530289",
+    "job_url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004053751-S",
+    "resume_url": "/resumes/resume_job-ba-10001_1004053751_S.pdf",
+    "cover_letter_url": "/resumes/cover_letter_job-ba-10001_1004053751_S.pdf",
+    "packet_file": "linkedin/jobs/packets/packet_job-ba-10001_1004053751_S.json",
+    "mode": "AUTONOMOUS_DAEMON",
+    "recruiter_outreach_note": "Hi Hiring Team, I saw BearingPoint  GmbH's opening for Praktikant / Werkstudent Agentic AI (m/w/d) in Berlin 10557, Germany. I am pursuing my M.Sc. Data Science, AI & Digital Business at GISMA University Berlin (Expected 2028), with internship experience cutting API latency by 60% via SQL/Redis at Crack-ED and building an NLP chatbot at 87% intent accuracy at Innomatics. I have full Werkstudent & Internship work authorization in Germany (no sponsorship needed) and would be glad to connect. Portfolio: https://purnachanddandu.netlify.app/",
+    "status": "APPLIED_CONFIRMED",
+    "resume_pdf_url": "/resumes/resume_job-ba-10001_1004053751_S.pdf",
+    "cover_letter_pdf_url": "/resumes/cover_letter_job-ba-10001_1004053751_S.pdf",
+    "resume_html_url": "/resumes/resume_job-ba-10001_1004053751_S.html",
+    "cover_letter_html_url": "/resumes/cover_letter_job-ba-10001_1004053751_S.html"
+  },
+  {
     "job_id": "job-linkedin-4499973157",
     "title": "Werkstudent Operations Analyst (m/w/d)",
     "company": "getmomo",
