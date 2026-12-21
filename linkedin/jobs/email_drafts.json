@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T16:39:09.223324",
+  "updated_at": "2026-12-21T18:02:05.256142",
   "drafts": [
     {
       "draft_id": "draft-job-ba-13151_1663584_1_S",
@@ -198,6 +198,44 @@
       "notes": "",
       "created_at": "2026-12-20T00:36:04.296854",
       "updated_at": "2026-12-20T00:37:15.577606"
+    },
+    {
+      "draft_id": "draft-job-linkedin-4503658114",
+      "job_id": "job-linkedin-4503658114",
+      "job_title": "Werkstudent (m/w/d) Data, Controlling & KPI-Reporting",
+      "company": "Pflegia",
+      "location": "Berlin, Berlin, Germany",
+      "work_type": "Werkstudent",
+      "language": "en",
+      "detected_language": "de",
+      "portal_source": "LINKEDIN",
+      "portal_name": "LinkedIn Easy Apply",
+      "match_score": 92,
+      "job_url": "https://www.linkedin.com/jobs/view/4503658114/",
+      "resume_url": "/resumes/resume_job-linkedin-4503658114.pdf",
+      "cover_letter_url": "/resumes/cover_letter_job-linkedin-4503658114.pdf",
+      "to_name": "Pflegia Recruiting / Hiring Team",
+      "contact_role": "Hiring Manager / Talent Acquisition",
+      "to_email": "kontakt@pflegia.de",
+      "suggested_emails": [
+        "kontakt@pflegia.de"
+      ],
+      "all_extracted_emails": [
+        "kontakt@pflegia.de"
+      ],
+      "contact_phone": "",
+      "confidence": "EXTRACTED_EMAIL",
+      "confidence_label": "Direct Email Extracted",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Pflegia+recruiter+OR+hiring+manager+OR+Data+Science+lead",
+      "subject": "Werkstudent (m/w/d) Data, Controlling & KPI-Reporting - Purnachandra Madhukar",
+      "body": "Hi Pflegia Team,\n\nI came across your Werkstudent (m/w/d) Data, Controlling & KPI-Reporting opening at Pflegia (https://www.linkedin.com/jobs/view/4503658114/) and wanted to reach out directly.\n\nI am currently doing my M.Sc. Data Science, AI & Digital Business at GISMA University of Applied Sciences in Berlin (Expected 2028), with hands-on internship experience in Python, ML pipelines, and SQL/Redis optimization. I am already based in Berlin with full Werkstudent and internship work rights (no sponsorship needed).\n\nFull disclosure with a small personal touch: I actually discovered this role, tailored my 1-page CV, and prepared this draft using my own open-source project, Linkedin_auto (https://github.com/purnachand812/Linkedin_auto). I review every email myself before sending - no blind spam.\n\nI have attached my 1-page CV and cover letter so I won't repeat the details here. Happy to have a quick chat whenever it suits you.\n\nBest,\nPurnachandra Madhukar\n+49 15511064761 | purnachand0812@gmail.com\nPortfolio: https://purnachanddandu.netlify.app/\nLinkedIn: https://linkedin.com/in/purnachanddandu | GitHub: https://github.com/purnachand812",
+      "status": "DRAFT",
+      "sent_at": "",
+      "follow_up_count": 0,
+      "follow_up_draft": "",
+      "notes": "",
+      "created_at": "2026-12-21T18:02:03.579751",
+      "updated_at": "2026-12-21T18:02:03.579751"
     },
     {
       "draft_id": "draft-job-linkedin-4499973157",
@@ -1112,6 +1150,44 @@
       "notes": "",
       "created_at": "2026-12-20T00:36:04.296854",
       "updated_at": "2026-12-20T00:37:19.612848"
+    },
+    {
+      "draft_id": "draft-job-linkedin-4502886370",
+      "job_id": "job-linkedin-4502886370",
+      "job_title": "Werkstudent Referenz- und Wissensmanagement (m/w/d)",
+      "company": "KODIAK GmbH",
+      "location": "Berlin Metropolitan Area",
+      "work_type": "Werkstudent",
+      "language": "en",
+      "detected_language": "de",
+      "portal_source": "LINKEDIN",
+      "portal_name": "LinkedIn Easy Apply",
+      "match_score": 92,
+      "job_url": "https://www.linkedin.com/jobs/view/4502886370/",
+      "resume_url": "/resumes/resume_job-linkedin-4502886370.pdf",
+      "cover_letter_url": "/resumes/cover_letter_job-linkedin-4502886370.pdf",
+      "to_name": "KODIAK GmbH Recruiting / Hiring Team",
+      "contact_role": "Hiring Manager / Talent Acquisition",
+      "to_email": "recruiting@kodiak.com",
+      "suggested_emails": [
+        "recruiting@kodiak.com",
+        "careers@kodiak.com",
+        "jobs@kodiak.com"
+      ],
+      "all_extracted_emails": [],
+      "contact_phone": "",
+      "confidence": "INFERRED_DOMAIN",
+      "confidence_label": "Suggested Recruiting Email (Verify)",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=KODIAK+recruiter+OR+hiring+manager+OR+Engineering+lead",
+      "subject": "Werkstudent Referenz- und Wissensmanagement (m/w/d) - Purnachandra Madhukar",
+      "body": "Hi KODIAK GmbH Team,\n\nI came across your Werkstudent Referenz- und Wissensmanagement (m/w/d) opening at KODIAK GmbH (https://www.linkedin.com/jobs/view/4502886370/) and wanted to reach out directly.\n\nI am currently doing my M.Sc. Data Science, AI & Digital Business at GISMA University of Applied Sciences in Berlin (Expected 2028), with hands-on internship experience in Python, ML pipelines, and SQL/Redis optimization. I am already based in Berlin with full Werkstudent and internship work rights (no sponsorship needed).\n\nFull disclosure with a small personal touch: I actually discovered this role, tailored my 1-page CV, and prepared this draft using my own open-source project, Linkedin_auto (https://github.com/purnachand812/Linkedin_auto). I review every email myself before sending - no blind spam.\n\nI have attached my 1-page CV and cover letter so I won't repeat the details here. Happy to have a quick chat whenever it suits you.\n\nBest,\nPurnachandra Madhukar\n+49 15511064761 | purnachand0812@gmail.com\nPortfolio: https://purnachanddandu.netlify.app/\nLinkedIn: https://linkedin.com/in/purnachanddandu | GitHub: https://github.com/purnachand812",
+      "status": "DRAFT",
+      "sent_at": "",
+      "follow_up_count": 0,
+      "follow_up_draft": "",
+      "notes": "",
+      "created_at": "2026-12-21T18:02:05.256074",
+      "updated_at": "2026-12-21T18:02:05.256074"
     },
     {
       "draft_id": "draft-job-linkedin-4501656491",

@@ -1,114 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "21:29:29",
-      "datetime": "2026-12-19T21:29:29.124483",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4501656491.pdf"
-    },
-    {
-      "timestamp": "21:29:29",
-      "datetime": "2026-12-19T21:29:29.125506",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "21:29:29",
-      "datetime": "2026-12-19T21:29:29.134241",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for IQ Technologies for Earth and Space GmbH."
-    },
-    {
-      "timestamp": "21:29:31",
-      "datetime": "2026-12-19T21:29:31.135263",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'CRM Content Assistant \u2013 Working Student' at Wolt BerlinTech (ID: job-gh-wolt-8500719)"
-    },
-    {
-      "timestamp": "21:29:31",
-      "datetime": "2026-12-19T21:29:31.136791",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-gh-wolt-8500719.pdf"
-    },
-    {
-      "timestamp": "21:29:31",
-      "datetime": "2026-12-19T21:29:31.137761",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-gh-wolt-8500719.pdf"
-    },
-    {
-      "timestamp": "21:29:31",
-      "datetime": "2026-12-19T21:29:31.139037",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "21:29:31",
-      "datetime": "2026-12-19T21:29:31.152652",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for Wolt BerlinTech."
-    },
-    {
-      "timestamp": "21:29:33",
-      "datetime": "2026-12-19T21:29:33.160031",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "21:33:38",
-      "datetime": "2026-12-19T21:33:38.245418",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "21:33:38",
-      "datetime": "2026-12-19T21:33:38.246613",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "23:17:35",
-      "datetime": "2026-12-19T23:17:35.988004",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "23:17:35",
-      "datetime": "2026-12-19T23:17:35.989236",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "00:17:46",
-      "datetime": "2026-12-20T00:17:46.089654",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 5 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "00:17:46",
-      "datetime": "2026-12-20T00:17:46.090169",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Werkstudent Automatisierung und Daten (m/w/d)' at Vimerox Real Estate Management GmbH (ID: job-linkedin-4502579875)"
-    },
-    {
-      "timestamp": "00:17:46",
-      "datetime": "2026-12-20T00:17:46.091132",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4502579875.pdf"
-    },
-    {
-      "timestamp": "00:17:46",
-      "datetime": "2026-12-20T00:17:46.091820",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4502579875.pdf"
-    },
-    {
-      "timestamp": "00:17:46",
-      "datetime": "2026-12-20T00:17:46.092722",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
       "timestamp": "00:17:46",
       "datetime": "2026-12-20T00:17:46.100717",
       "level": "SUCCESS",
@@ -359,6 +251,114 @@
       "datetime": "2026-12-21T08:05:15.577857",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "18:01:56",
+      "datetime": "2026-12-21T18:01:56.271505",
+      "level": "INFO",
+      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
+    },
+    {
+      "timestamp": "18:02:05",
+      "datetime": "2026-12-21T18:02:05.260833",
+      "level": "SUCCESS",
+      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
+    },
+    {
+      "timestamp": "18:02:05",
+      "datetime": "2026-12-21T18:02:05.263072",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 3 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "18:02:05",
+      "datetime": "2026-12-21T18:02:05.266893",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent BI & Data Analytics (m/w/d)' at Medicover GmbH (ID: job-ba-14922_149662_S)"
+    },
+    {
+      "timestamp": "18:02:05",
+      "datetime": "2026-12-21T18:02:05.270601",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-ba-14922_149662_S.pdf"
+    },
+    {
+      "timestamp": "18:02:05",
+      "datetime": "2026-12-21T18:02:05.272620",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-14922_149662_S.pdf"
+    },
+    {
+      "timestamp": "18:02:05",
+      "datetime": "2026-12-21T18:02:05.276348",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "18:02:05",
+      "datetime": "2026-12-21T18:02:05.290553",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for Medicover GmbH."
+    },
+    {
+      "timestamp": "18:02:07",
+      "datetime": "2026-12-21T18:02:07.292982",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent (m/w/d) Data, Controlling & KPI-Reporting' at Pflegia (ID: job-linkedin-4503658114)"
+    },
+    {
+      "timestamp": "18:02:07",
+      "datetime": "2026-12-21T18:02:07.318508",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4503658114.pdf"
+    },
+    {
+      "timestamp": "18:02:07",
+      "datetime": "2026-12-21T18:02:07.322498",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4503658114.pdf"
+    },
+    {
+      "timestamp": "18:02:07",
+      "datetime": "2026-12-21T18:02:07.327262",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "18:02:07",
+      "datetime": "2026-12-21T18:02:07.355713",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for Pflegia."
+    },
+    {
+      "timestamp": "18:02:09",
+      "datetime": "2026-12-21T18:02:09.391829",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent Referenz- und Wissensmanagement (m/w/d)' at KODIAK GmbH (ID: job-linkedin-4502886370)"
+    },
+    {
+      "timestamp": "18:02:09",
+      "datetime": "2026-12-21T18:02:09.522565",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4502886370.pdf"
+    },
+    {
+      "timestamp": "18:02:09",
+      "datetime": "2026-12-21T18:02:09.523691",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4502886370.pdf"
+    },
+    {
+      "timestamp": "18:02:09",
+      "datetime": "2026-12-21T18:02:09.524569",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "18:02:09",
+      "datetime": "2026-12-21T18:02:09.534440",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for KODIAK GmbH."
     }
   ]
 }
