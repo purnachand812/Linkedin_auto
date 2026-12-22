@@ -1,18 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "00:19:10",
-      "datetime": "2026-12-20T00:19:10.664754",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "02:33:47",
-      "datetime": "2026-12-20T02:33:47.513905",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
       "timestamp": "05:26:46",
       "datetime": "2026-12-20T05:26:46.990488",
       "level": "INFO",
@@ -359,6 +347,18 @@
       "datetime": "2026-12-22T15:10:31.916588",
       "level": "SUCCESS",
       "message": "Application confirmed & tracked with downloadable PDFs for Bilancor."
+    },
+    {
+      "timestamp": "20:55:23",
+      "datetime": "2026-12-22T20:55:23.194938",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "20:55:23",
+      "datetime": "2026-12-22T20:55:23.224961",
+      "level": "SUCCESS",
+      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
     }
   ]
 }
