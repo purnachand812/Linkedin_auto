@@ -1,114 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "00:17:48",
-      "datetime": "2026-12-20T00:17:48.103819",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4502806045.pdf"
-    },
-    {
-      "timestamp": "00:17:48",
-      "datetime": "2026-12-20T00:17:48.104726",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "00:17:48",
-      "datetime": "2026-12-20T00:17:48.112860",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for Hypofriend."
-    },
-    {
-      "timestamp": "00:17:50",
-      "datetime": "2026-12-20T00:17:50.113822",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Werkstudent Digitalisierung & KI (m/w/d)' at MANSKE Rechtsanw\u00e4lte Steuerberater (ID: job-linkedin-4502588666)"
-    },
-    {
-      "timestamp": "00:17:50",
-      "datetime": "2026-12-20T00:17:50.115129",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4502588666.pdf"
-    },
-    {
-      "timestamp": "00:17:50",
-      "datetime": "2026-12-20T00:17:50.115868",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4502588666.pdf"
-    },
-    {
-      "timestamp": "00:17:50",
-      "datetime": "2026-12-20T00:17:50.116793",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "00:17:50",
-      "datetime": "2026-12-20T00:17:50.125341",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for MANSKE Rechtsanw\u00e4lte Steuerberater."
-    },
-    {
-      "timestamp": "00:17:52",
-      "datetime": "2026-12-20T00:17:52.126315",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Praktikum im Business Development - Datenanalyse & Plattformmanagement (m/w/d)' at Pflegia (ID: job-linkedin-4500944072)"
-    },
-    {
-      "timestamp": "00:17:52",
-      "datetime": "2026-12-20T00:17:52.127643",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4500944072.pdf"
-    },
-    {
-      "timestamp": "00:17:52",
-      "datetime": "2026-12-20T00:17:52.128375",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4500944072.pdf"
-    },
-    {
-      "timestamp": "00:17:52",
-      "datetime": "2026-12-20T00:17:52.129336",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "00:17:52",
-      "datetime": "2026-12-20T00:17:52.137501",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for Pflegia."
-    },
-    {
-      "timestamp": "00:17:54",
-      "datetime": "2026-12-20T00:17:54.138449",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Werkstudent Operations Analyst (m/w/d)' at getmomo (ID: job-linkedin-4499973157)"
-    },
-    {
-      "timestamp": "00:17:54",
-      "datetime": "2026-12-20T00:17:54.139646",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4499973157.pdf"
-    },
-    {
-      "timestamp": "00:17:54",
-      "datetime": "2026-12-20T00:17:54.140368",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4499973157.pdf"
-    },
-    {
-      "timestamp": "00:17:54",
-      "datetime": "2026-12-20T00:17:54.141326",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "00:17:54",
-      "datetime": "2026-12-20T00:17:54.150387",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for getmomo."
-    },
-    {
       "timestamp": "00:19:10",
       "datetime": "2026-12-20T00:19:10.664754",
       "level": "INFO",
@@ -359,6 +251,114 @@
       "datetime": "2026-12-22T07:11:09.147181",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "15:10:20",
+      "datetime": "2026-12-22T15:10:20.935046",
+      "level": "INFO",
+      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
+    },
+    {
+      "timestamp": "15:10:27",
+      "datetime": "2026-12-22T15:10:27.889309",
+      "level": "SUCCESS",
+      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
+    },
+    {
+      "timestamp": "15:10:27",
+      "datetime": "2026-12-22T15:10:27.890135",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 3 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "15:10:27",
+      "datetime": "2026-12-22T15:10:27.890560",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Praktikant:in / Werkstudent:in Risikomanagement (w/m/d)' at PricewaterhouseCoopers GmbH WPG (ID: job-ba-18989_988999004_S)"
+    },
+    {
+      "timestamp": "15:10:27",
+      "datetime": "2026-12-22T15:10:27.891197",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-ba-18989_988999004_S.pdf"
+    },
+    {
+      "timestamp": "15:10:27",
+      "datetime": "2026-12-22T15:10:27.891595",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-18989_988999004_S.pdf"
+    },
+    {
+      "timestamp": "15:10:27",
+      "datetime": "2026-12-22T15:10:27.892109",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "15:10:27",
+      "datetime": "2026-12-22T15:10:27.898233",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for PricewaterhouseCoopers GmbH WPG."
+    },
+    {
+      "timestamp": "15:10:29",
+      "datetime": "2026-12-22T15:10:29.898894",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent*in (m/w/d) im Bereich Consulting f\u00fcr Geografische Informationssysteme' at inno2grid GmbH (ID: job-linkedin-4503170376)"
+    },
+    {
+      "timestamp": "15:10:29",
+      "datetime": "2026-12-22T15:10:29.899862",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4503170376.pdf"
+    },
+    {
+      "timestamp": "15:10:29",
+      "datetime": "2026-12-22T15:10:29.900438",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4503170376.pdf"
+    },
+    {
+      "timestamp": "15:10:29",
+      "datetime": "2026-12-22T15:10:29.901024",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "15:10:29",
+      "datetime": "2026-12-22T15:10:29.907524",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for inno2grid GmbH."
+    },
+    {
+      "timestamp": "15:10:31",
+      "datetime": "2026-12-22T15:10:31.908166",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent:in Paid Growth & Content (m/w/d) \u2013 Meta Ads, Creatives & AI' at Bilancor (ID: job-linkedin-4503138032)"
+    },
+    {
+      "timestamp": "15:10:31",
+      "datetime": "2026-12-22T15:10:31.909076",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4503138032.pdf"
+    },
+    {
+      "timestamp": "15:10:31",
+      "datetime": "2026-12-22T15:10:31.909756",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4503138032.pdf"
+    },
+    {
+      "timestamp": "15:10:31",
+      "datetime": "2026-12-22T15:10:31.910408",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "15:10:31",
+      "datetime": "2026-12-22T15:10:31.916588",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for Bilancor."
     }
   ]
 }
