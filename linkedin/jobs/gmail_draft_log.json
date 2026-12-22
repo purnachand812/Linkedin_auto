@@ -17,13 +17,21 @@
     "job-ba-16470_44636055_1216_S::recruiting@telefnicaco.com",
     "job-ba-18989_988999004_S::recruiting@pricewaterhousecooperswpg.com",
     "job-gh-solarisbank-8899705002::recruiting@solaris.com",
+    "job-gh-wolt-6694018::recruiting@wolt.de",
+    "job-gh-wolt-8395841::recruiting@woltberlintech.com",
     "job-gh-wolt-8405424::recruiting@wolt.de",
     "job-gh-wolt-8500719::recruiting@wolt.de",
+    "job-linkedin-4493038701::recruiting@arcintelligence.com",
+    "job-linkedin-4493821330::recruiting@meisterpfad.com",
+    "job-linkedin-4493891399::recruiting@roboservice.com",
+    "job-linkedin-4495029319::recruiting@caronsale.com",
     "job-linkedin-4499973157::info@getmomo.de",
     "job-linkedin-4500944072::kontakt@pflegia.de",
     "job-linkedin-4502579875::ebi-personal@vimerox.de",
     "job-linkedin-4502579875::zentrale@vimerox.de",
-    "job-linkedin-4502806045::info@hypofriend.de"
+    "job-linkedin-4502588666::recruiting@manske.de",
+    "job-linkedin-4502806045::info@hypofriend.de",
+    "job-linkedin-4503658114::kontakt@pflegia.de"
   ],
   "history": [
     {
@@ -193,6 +201,62 @@
       "to_email": "recruiting@wolt.de",
       "gmail_draft_id": "r264166958093918080",
       "created_at": "2026-12-21T16:39:32.471576"
+    },
+    {
+      "key": "job-linkedin-4503658114::kontakt@pflegia.de",
+      "company": "Pflegia",
+      "to_email": "kontakt@pflegia.de",
+      "gmail_draft_id": "r4172944970254621159",
+      "created_at": "2026-12-22T14:48:56.492760"
+    },
+    {
+      "key": "job-gh-wolt-6694018::recruiting@wolt.de",
+      "company": "Wolt BerlinTech",
+      "to_email": "recruiting@wolt.de",
+      "gmail_draft_id": "r8892946280633220387",
+      "created_at": "2026-12-22T14:48:58.559179"
+    },
+    {
+      "key": "job-gh-wolt-8395841::recruiting@woltberlintech.com",
+      "company": "Wolt BerlinTech",
+      "to_email": "recruiting@woltberlintech.com",
+      "gmail_draft_id": "r7911858635061617508",
+      "created_at": "2026-12-22T14:49:00.311734"
+    },
+    {
+      "key": "job-linkedin-4493891399::recruiting@roboservice.com",
+      "company": "RoboService",
+      "to_email": "recruiting@roboservice.com",
+      "gmail_draft_id": "r-3531029236565462949",
+      "created_at": "2026-12-22T14:49:02.072792"
+    },
+    {
+      "key": "job-linkedin-4495029319::recruiting@caronsale.com",
+      "company": "CarOnSale",
+      "to_email": "recruiting@caronsale.com",
+      "gmail_draft_id": "r7514626161513585947",
+      "created_at": "2026-12-22T14:49:03.859813"
+    },
+    {
+      "key": "job-linkedin-4493821330::recruiting@meisterpfad.com",
+      "company": "MeisterPfad",
+      "to_email": "recruiting@meisterpfad.com",
+      "gmail_draft_id": "r-9117069755855887846",
+      "created_at": "2026-12-22T14:49:05.922141"
+    },
+    {
+      "key": "job-linkedin-4493038701::recruiting@arcintelligence.com",
+      "company": "ARC Intelligence",
+      "to_email": "recruiting@arcintelligence.com",
+      "gmail_draft_id": "r6144074797221574715",
+      "created_at": "2026-12-22T14:49:07.682336"
+    },
+    {
+      "key": "job-linkedin-4502588666::recruiting@manske.de",
+      "company": "MANSKE Rechtsanwälte Steuerberater",
+      "to_email": "recruiting@manske.de",
+      "gmail_draft_id": "r357443113021848251",
+      "created_at": "2026-12-22T14:49:09.537205"
     }
   ]
 }
