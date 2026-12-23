@@ -21,16 +21,24 @@
     "job-gh-wolt-8395841::recruiting@woltberlintech.com",
     "job-gh-wolt-8405424::recruiting@wolt.de",
     "job-gh-wolt-8500719::recruiting@wolt.de",
+    "job-linkedin-4492335894::recruiting@inno2grid.com",
+    "job-linkedin-4492612233::recruiting@ecopals.com",
     "job-linkedin-4493038701::recruiting@arcintelligence.com",
     "job-linkedin-4493821330::recruiting@meisterpfad.com",
     "job-linkedin-4493891399::recruiting@roboservice.com",
     "job-linkedin-4495029319::recruiting@caronsale.com",
     "job-linkedin-4499973157::info@getmomo.de",
     "job-linkedin-4500944072::kontakt@pflegia.de",
+    "job-linkedin-4501656491::recruiting@iqforearthandspace.com",
+    "job-linkedin-4502002335::recruiting@greenventory.com",
     "job-linkedin-4502579875::ebi-personal@vimerox.de",
     "job-linkedin-4502579875::zentrale@vimerox.de",
     "job-linkedin-4502588666::recruiting@manske.de",
+    "job-linkedin-4502637188::recruiting@auto1.com",
     "job-linkedin-4502806045::info@hypofriend.de",
+    "job-linkedin-4502886370::recruiting@kodiak.com",
+    "job-linkedin-4503138032::recruiting@bilancor.de",
+    "job-linkedin-4503170376::recruiting@inno2grid.de",
     "job-linkedin-4503658114::kontakt@pflegia.de"
   ],
   "history": [
@@ -257,6 +265,62 @@
       "to_email": "recruiting@manske.de",
       "gmail_draft_id": "r357443113021848251",
       "created_at": "2026-12-22T14:49:09.537205"
+    },
+    {
+      "key": "job-linkedin-4502002335::recruiting@greenventory.com",
+      "company": "greenventory",
+      "to_email": "recruiting@greenventory.com",
+      "gmail_draft_id": "r5513144849749310807",
+      "created_at": "2026-12-23T14:39:26.630373"
+    },
+    {
+      "key": "job-linkedin-4502886370::recruiting@kodiak.com",
+      "company": "KODIAK GmbH",
+      "to_email": "recruiting@kodiak.com",
+      "gmail_draft_id": "r-4008588822995945403",
+      "created_at": "2026-12-23T14:39:28.359922"
+    },
+    {
+      "key": "job-linkedin-4503170376::recruiting@inno2grid.de",
+      "company": "inno2grid GmbH",
+      "to_email": "recruiting@inno2grid.de",
+      "gmail_draft_id": "r-1173495104648029842",
+      "created_at": "2026-12-23T14:39:29.981718"
+    },
+    {
+      "key": "job-linkedin-4503138032::recruiting@bilancor.de",
+      "company": "Bilancor",
+      "to_email": "recruiting@bilancor.de",
+      "gmail_draft_id": "r-701880829785940735",
+      "created_at": "2026-12-23T14:39:31.559415"
+    },
+    {
+      "key": "job-linkedin-4501656491::recruiting@iqforearthandspace.com",
+      "company": "IQ Technologies for Earth and Space GmbH",
+      "to_email": "recruiting@iqforearthandspace.com",
+      "gmail_draft_id": "r6920666562429768841",
+      "created_at": "2026-12-23T14:39:33.140060"
+    },
+    {
+      "key": "job-linkedin-4502637188::recruiting@auto1.com",
+      "company": "AUTO1 Group",
+      "to_email": "recruiting@auto1.com",
+      "gmail_draft_id": "r-7215012891293490098",
+      "created_at": "2026-12-23T14:39:34.702817"
+    },
+    {
+      "key": "job-linkedin-4492612233::recruiting@ecopals.com",
+      "company": "ecopals",
+      "to_email": "recruiting@ecopals.com",
+      "gmail_draft_id": "r8305911738741357629",
+      "created_at": "2026-12-23T14:39:36.370002"
+    },
+    {
+      "key": "job-linkedin-4492335894::recruiting@inno2grid.com",
+      "company": "inno2grid GmbH",
+      "to_email": "recruiting@inno2grid.com",
+      "gmail_draft_id": "r1920530056950627124",
+      "created_at": "2026-12-23T14:39:38.010939"
     }
   ]
 }
