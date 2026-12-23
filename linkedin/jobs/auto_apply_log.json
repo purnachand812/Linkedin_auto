@@ -2,18 +2,6 @@
   "entries": [
     {
       "timestamp": "01:47:33",
-      "datetime": "2026-12-21T01:47:33.526098",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-ba-10001_1004053751_S.pdf"
-    },
-    {
-      "timestamp": "01:47:33",
-      "datetime": "2026-12-21T01:47:33.526831",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-10001_1004053751_S.pdf"
-    },
-    {
-      "timestamp": "01:47:33",
       "datetime": "2026-12-21T01:47:33.527755",
       "level": "SUCCESS",
       "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
@@ -359,6 +347,18 @@
       "datetime": "2026-12-23T14:32:10.983742",
       "level": "SUCCESS",
       "message": "Application confirmed & tracked with downloadable PDFs for greenventory."
+    },
+    {
+      "timestamp": "20:19:19",
+      "datetime": "2026-12-23T20:19:19.838985",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "20:19:19",
+      "datetime": "2026-12-23T20:19:19.839948",
+      "level": "SUCCESS",
+      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
     }
   ]
 }
