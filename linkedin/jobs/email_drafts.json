@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T15:10:27.887696",
+  "updated_at": "2026-12-23T14:32:10.973608",
   "drafts": [
     {
       "draft_id": "draft-job-ba-13151_1663584_1_S",
@@ -808,6 +808,44 @@
       "notes": "",
       "created_at": "2026-12-19T21:12:21.851605",
       "updated_at": "2026-12-19T21:39:48.331498"
+    },
+    {
+      "draft_id": "draft-job-linkedin-4502002335",
+      "job_id": "job-linkedin-4502002335",
+      "job_title": "Werkstudent:in im Team Energy Projects",
+      "company": "greenventory",
+      "location": "Berlin, Berlin, Germany",
+      "work_type": "Werkstudent",
+      "language": "en",
+      "detected_language": "en",
+      "portal_source": "LINKEDIN",
+      "portal_name": "LinkedIn Easy Apply",
+      "match_score": 95,
+      "job_url": "https://www.linkedin.com/jobs/view/4502002335/",
+      "resume_url": "/resumes/resume_job-linkedin-4502002335.pdf",
+      "cover_letter_url": "/resumes/cover_letter_job-linkedin-4502002335.pdf",
+      "to_name": "greenventory Recruiting / Hiring Team",
+      "contact_role": "Hiring Manager / Talent Acquisition",
+      "to_email": "recruiting@greenventory.com",
+      "suggested_emails": [
+        "recruiting@greenventory.com",
+        "careers@greenventory.com",
+        "jobs@greenventory.com"
+      ],
+      "all_extracted_emails": [],
+      "contact_phone": "",
+      "confidence": "INFERRED_DOMAIN",
+      "confidence_label": "Suggested Recruiting Email (Verify)",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=greenventory+recruiter+OR+hiring+manager+OR+Engineering+lead",
+      "subject": "Werkstudent:in im Team Energy Projects - Purnachandra Madhukar",
+      "body": "Hi greenventory Team,\n\nI came across your Werkstudent:in im Team Energy Projects opening at greenventory (https://www.linkedin.com/jobs/view/4502002335/) and wanted to reach out directly.\n\nI am currently doing my M.Sc. Data Science, AI & Digital Business at GISMA University of Applied Sciences in Berlin (Expected 2028), with hands-on internship experience in Python, ML pipelines, and SQL/Redis optimization. I am already based in Berlin with full Werkstudent and internship work rights (no sponsorship needed).\n\nFull disclosure with a small personal touch: I actually discovered this role, tailored my 1-page CV, and prepared this draft using my own open-source project, Linkedin_auto (https://github.com/purnachand812/Linkedin_auto). I review every email myself before sending - no blind spam.\n\nI have attached my 1-page CV and cover letter so I won't repeat the details here. Happy to have a quick chat whenever it suits you.\n\nBest,\nPurnachandra Madhukar\n+49 15511064761 | purnachand0812@gmail.com\nPortfolio: https://purnachanddandu.netlify.app/\nLinkedIn: https://linkedin.com/in/purnachanddandu | GitHub: https://github.com/purnachand812",
+      "status": "DRAFT",
+      "sent_at": "",
+      "follow_up_count": 0,
+      "follow_up_draft": "",
+      "notes": "",
+      "created_at": "2026-12-23T14:32:10.973546",
+      "updated_at": "2026-12-23T14:32:10.973546"
     },
     {
       "draft_id": "draft-job-gh-wolt-8500719",

@@ -33,19 +33,19 @@
     "[13:56:38] \u26a0\ufe0f Reply template refresh warning: No module named 'bs4'",
     "[14:49:47] Daemon initialized. 24/7 autonomous monitoring & scheduling active."
   ],
-  "current_time_cet": "2026-12-23 07:46:04 CET",
+  "current_time_cet": "2026-12-23 15:32:02 CET",
   "is_eu_prime_time": false,
   "current_window": "Off-Peak / Monitoring",
-  "next_scheduled_drop": "Morning Standup (Prime) at 08:00 CET (~13m from now)",
+  "next_scheduled_drop": "Evening Engineering Wrap at 16:30 CET (~57m from now)",
   "approved_queue_count": 0,
   "published_today": 0,
   "target_audience": "European Union (Berlin, Munich, Amsterdam, Paris, Zurich)",
   "auto_publish_enabled": true,
-  "last_heartbeat": "2026-12-23T06:46:04.976086",
+  "last_heartbeat": "2026-12-23T14:32:12.988593",
   "last_activity": "[14:49:47] Daemon initialized. 24/7 autonomous monitoring & scheduling active.",
   "auto_apply_telemetry": {
     "enabled": true,
-    "applied_today": 0,
+    "applied_today": 1,
     "daily_limit": 5,
     "status": "RUNNING"
   },

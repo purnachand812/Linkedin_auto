@@ -1,54 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "19:48:23",
-      "datetime": "2026-12-20T19:48:23.936709",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "19:48:23",
-      "datetime": "2026-12-20T19:48:23.939096",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "22:55:21",
-      "datetime": "2026-12-20T22:55:21.490225",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "22:55:21",
-      "datetime": "2026-12-20T22:55:21.491335",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "22:57:16",
-      "datetime": "2026-12-20T22:57:16.390754",
-      "level": "INFO",
-      "message": "Daily quota reached (5/5). Standing by until tomorrow."
-    },
-    {
-      "timestamp": "22:57:16",
-      "datetime": "2026-12-20T22:57:16.392098",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "01:47:33",
-      "datetime": "2026-12-21T01:47:33.524172",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 1 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "01:47:33",
-      "datetime": "2026-12-21T01:47:33.524678",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Praktikant / Werkstudent Agentic AI (m/w/d)' at BearingPoint  GmbH (ID: job-ba-10001_1004053751_S)"
-    },
-    {
       "timestamp": "01:47:33",
       "datetime": "2026-12-21T01:47:33.526098",
       "level": "SUCCESS",
@@ -359,6 +311,54 @@
       "datetime": "2026-12-23T06:46:04.971919",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "14:32:02",
+      "datetime": "2026-12-23T14:32:02.219184",
+      "level": "INFO",
+      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
+    },
+    {
+      "timestamp": "14:32:10",
+      "datetime": "2026-12-23T14:32:10.975180",
+      "level": "SUCCESS",
+      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
+    },
+    {
+      "timestamp": "14:32:10",
+      "datetime": "2026-12-23T14:32:10.975870",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 1 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "14:32:10",
+      "datetime": "2026-12-23T14:32:10.976329",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent:in im Team Energy Projects' at greenventory (ID: job-linkedin-4502002335)"
+    },
+    {
+      "timestamp": "14:32:10",
+      "datetime": "2026-12-23T14:32:10.976925",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4502002335.pdf"
+    },
+    {
+      "timestamp": "14:32:10",
+      "datetime": "2026-12-23T14:32:10.977386",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4502002335.pdf"
+    },
+    {
+      "timestamp": "14:32:10",
+      "datetime": "2026-12-23T14:32:10.977920",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "14:32:10",
+      "datetime": "2026-12-23T14:32:10.983742",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for greenventory."
     }
   ]
 }

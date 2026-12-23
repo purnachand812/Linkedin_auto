@@ -1,5 +1,25 @@
 [
   {
+    "job_id": "job-linkedin-4502002335",
+    "title": "Werkstudent:in im Team Energy Projects",
+    "company": "greenventory",
+    "location": "Berlin, Berlin, Germany",
+    "salary_range": "\u20ac16 - \u20ac22 / hr",
+    "match_score": 95,
+    "applied_at": "2026-12-23T14:32:10.979288",
+    "job_url": "https://www.linkedin.com/jobs/view/4502002335/",
+    "resume_url": "/resumes/resume_job-linkedin-4502002335.pdf",
+    "cover_letter_url": "/resumes/cover_letter_job-linkedin-4502002335.pdf",
+    "packet_file": "linkedin/jobs/packets/packet_job-linkedin-4502002335.json",
+    "mode": "AUTONOMOUS_DAEMON",
+    "recruiter_outreach_note": "Hi Hiring Team, I saw greenventory's opening for Werkstudent:in im Team Energy Projects in Berlin, Berlin, Germany. I am pursuing my M.Sc. Data Science, AI & Digital Business at GISMA University Berlin (Expected 2028), with internship experience cutting API latency by 60% via SQL/Redis at Crack-ED and building an NLP chatbot at 87% intent accuracy at Innomatics. I have full Werkstudent & Internship work authorization in Germany (no sponsorship needed) and would be glad to connect. Portfolio: https://purnachanddandu.netlify.app/",
+    "status": "APPLIED_CONFIRMED",
+    "resume_pdf_url": "/resumes/resume_job-linkedin-4502002335.pdf",
+    "cover_letter_pdf_url": "/resumes/cover_letter_job-linkedin-4502002335.pdf",
+    "resume_html_url": "/resumes/resume_job-linkedin-4502002335.html",
+    "cover_letter_html_url": "/resumes/cover_letter_job-linkedin-4502002335.html"
+  },
+  {
     "job_id": "job-linkedin-4503138032",
     "title": "Werkstudent:in Paid Growth & Content (m/w/d) \u2013 Meta Ads, Creatives & AI",
     "company": "Bilancor",
