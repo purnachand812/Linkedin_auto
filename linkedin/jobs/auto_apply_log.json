@@ -1,18 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "01:47:33",
-      "datetime": "2026-12-21T01:47:33.527755",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "01:47:33",
-      "datetime": "2026-12-21T01:47:33.536394",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for BearingPoint  GmbH."
-    },
-    {
       "timestamp": "02:51:09",
       "datetime": "2026-12-21T02:51:09.688468",
       "level": "INFO",
@@ -357,6 +345,18 @@
     {
       "timestamp": "20:19:19",
       "datetime": "2026-12-23T20:19:19.839948",
+      "level": "SUCCESS",
+      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
+    },
+    {
+      "timestamp": "23:53:45",
+      "datetime": "2026-12-23T23:53:45.828060",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "23:53:45",
+      "datetime": "2026-12-23T23:53:45.829466",
       "level": "SUCCESS",
       "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
     }
