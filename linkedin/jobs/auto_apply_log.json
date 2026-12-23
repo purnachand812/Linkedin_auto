@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "19:48:23",
-      "datetime": "2026-12-20T19:48:23.936215",
-      "level": "SUCCESS",
-      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
-    },
-    {
-      "timestamp": "19:48:23",
       "datetime": "2026-12-20T19:48:23.936709",
       "level": "INFO",
       "message": "Daily quota reached (5/5). Standing by until tomorrow."
@@ -357,6 +351,12 @@
     {
       "timestamp": "04:55:45",
       "datetime": "2026-12-23T04:55:45.296550",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "06:46:04",
+      "datetime": "2026-12-23T06:46:04.971919",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
