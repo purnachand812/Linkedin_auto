@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "18:01:56",
-      "datetime": "2026-12-21T18:01:56.271505",
-      "level": "INFO",
-      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
-    },
-    {
       "timestamp": "18:02:05",
       "datetime": "2026-12-21T18:02:05.260833",
       "level": "SUCCESS",
@@ -357,6 +351,12 @@
     {
       "timestamp": "03:51:08",
       "datetime": "2026-12-24T03:51:08.944428",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "06:54:41",
+      "datetime": "2026-12-24T06:54:41.638493",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
