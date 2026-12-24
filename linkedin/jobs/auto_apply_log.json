@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "02:51:09",
-      "datetime": "2026-12-21T02:51:09.688468",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
       "timestamp": "08:05:15",
       "datetime": "2026-12-21T08:05:15.577857",
       "level": "INFO",
@@ -359,6 +353,12 @@
       "datetime": "2026-12-23T23:53:45.829466",
       "level": "SUCCESS",
       "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
+    },
+    {
+      "timestamp": "00:34:40",
+      "datetime": "2026-12-24T00:34:40.311315",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
   ]
 }
