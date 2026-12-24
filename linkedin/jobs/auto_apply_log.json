@@ -1,18 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "01:55:19",
-      "datetime": "2026-12-22T01:55:19.421619",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "07:11:09",
-      "datetime": "2026-12-22T07:11:09.147181",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
       "timestamp": "15:10:20",
       "datetime": "2026-12-22T15:10:20.935046",
       "level": "INFO",
@@ -359,6 +347,18 @@
       "datetime": "2026-12-24T14:31:55.273714",
       "level": "SUCCESS",
       "message": "Application confirmed & tracked with downloadable PDFs for Accelerate Tomorrow."
+    },
+    {
+      "timestamp": "20:23:36",
+      "datetime": "2026-12-24T20:23:36.834450",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "20:23:36",
+      "datetime": "2026-12-24T20:23:36.835539",
+      "level": "SUCCESS",
+      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
     }
   ]
 }
