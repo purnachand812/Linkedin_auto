@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "08:05:15",
-      "datetime": "2026-12-21T08:05:15.577857",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
       "timestamp": "18:01:56",
       "datetime": "2026-12-21T18:01:56.271505",
       "level": "INFO",
@@ -357,6 +351,12 @@
     {
       "timestamp": "00:34:40",
       "datetime": "2026-12-24T00:34:40.311315",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "03:51:08",
+      "datetime": "2026-12-24T03:51:08.944428",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
