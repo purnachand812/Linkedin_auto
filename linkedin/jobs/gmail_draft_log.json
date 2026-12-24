@@ -2,12 +2,14 @@
   "pushed_keys": [
     "job-ba-10001_1003467890_S::karriere@verti.de",
     "job-ba-10001_1003467890_S::service@verti.de",
+    "job-ba-10001_1003843651_S::job@lexvance.ai",
     "job-ba-10001_1004053751_S::recruiting@bearingpoint.com",
     "job-ba-10001_1004076323_S::recruiting@aconiumhauptsitzberlin.com",
     "job-ba-12465_1646596_1_S::recruiting@siemens.com",
     "job-ba-12465_1656071_1_S::recruiting@siemens.com",
     "job-ba-12811_2383886_S::recruiting@hmsanalyticalsoftware.com",
     "job-ba-12811_2399696_S::recruiting@materna.de",
+    "job-ba-12951_de91b65d_7a06_411e__S::kontakt@thermondo.de",
     "job-ba-13151_1663584_1_S::eberhardv.lobenstein@mercedes-benz.com",
     "job-ba-14922_149662_S::ira.singh@medicover.de",
     "job-ba-15356_44631128_1214_S::recruiting@ottobockcokgaa.com",
@@ -27,7 +29,9 @@
     "job-linkedin-4493821330::recruiting@meisterpfad.com",
     "job-linkedin-4493891399::recruiting@roboservice.com",
     "job-linkedin-4495029319::recruiting@caronsale.com",
+    "job-linkedin-4499573371::recruiting@hermaid.com",
     "job-linkedin-4499973157::info@getmomo.de",
+    "job-linkedin-4500708165::recruiting@revenueenablement.com",
     "job-linkedin-4500944072::kontakt@pflegia.de",
     "job-linkedin-4501656491::recruiting@iqforearthandspace.com",
     "job-linkedin-4502002335::recruiting@greenventory.com",
@@ -39,7 +43,8 @@
     "job-linkedin-4502886370::recruiting@kodiak.com",
     "job-linkedin-4503138032::recruiting@bilancor.de",
     "job-linkedin-4503170376::recruiting@inno2grid.de",
-    "job-linkedin-4503658114::kontakt@pflegia.de"
+    "job-linkedin-4503658114::kontakt@pflegia.de",
+    "job-linkedin-4503826248::contact@acceleratetomorrow.com"
   ],
   "history": [
     {
@@ -321,6 +326,41 @@
       "to_email": "recruiting@inno2grid.com",
       "gmail_draft_id": "r1920530056950627124",
       "created_at": "2026-12-23T14:39:38.010939"
+    },
+    {
+      "key": "job-ba-10001_1003843651_S::job@lexvance.ai",
+      "company": "LexVance PartG mbB",
+      "to_email": "job@lexvance.ai",
+      "gmail_draft_id": "r3972885444296807936",
+      "created_at": "2026-12-24T14:39:36.554919"
+    },
+    {
+      "key": "job-ba-12951_de91b65d_7a06_411e__S::kontakt@thermondo.de",
+      "company": "Thermondo",
+      "to_email": "kontakt@thermondo.de",
+      "gmail_draft_id": "r7127672693396616023",
+      "created_at": "2026-12-24T14:39:38.212747"
+    },
+    {
+      "key": "job-linkedin-4503826248::contact@acceleratetomorrow.com",
+      "company": "Accelerate Tomorrow",
+      "to_email": "contact@acceleratetomorrow.com",
+      "gmail_draft_id": "r-3474363798989317078",
+      "created_at": "2026-12-24T14:39:39.913324"
+    },
+    {
+      "key": "job-linkedin-4500708165::recruiting@revenueenablement.com",
+      "company": "Revenue Enablement",
+      "to_email": "recruiting@revenueenablement.com",
+      "gmail_draft_id": "r-8393518174899079427",
+      "created_at": "2026-12-24T14:39:41.923103"
+    },
+    {
+      "key": "job-linkedin-4499573371::recruiting@hermaid.com",
+      "company": "hermaid",
+      "to_email": "recruiting@hermaid.com",
+      "gmail_draft_id": "r1459818845682199013",
+      "created_at": "2026-12-24T14:39:43.685741"
     }
   ]
 }
