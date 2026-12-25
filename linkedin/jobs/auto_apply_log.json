@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "15:10:27",
-      "datetime": "2026-12-22T15:10:27.890560",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Praktikant:in / Werkstudent:in Risikomanagement (w/m/d)' at PricewaterhouseCoopers GmbH WPG (ID: job-ba-18989_988999004_S)"
-    },
-    {
-      "timestamp": "15:10:27",
       "datetime": "2026-12-22T15:10:27.891197",
       "level": "SUCCESS",
       "message": "Tailored Europass CV & PDF generated: resume_job-ba-18989_988999004_S.pdf"
@@ -357,6 +351,12 @@
     {
       "timestamp": "00:28:21",
       "datetime": "2026-12-25T00:28:21.219903",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "03:36:53",
+      "datetime": "2026-12-25T03:36:53.914434",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
