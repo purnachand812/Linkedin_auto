@@ -1,54 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "15:10:27",
-      "datetime": "2026-12-22T15:10:27.891595",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-18989_988999004_S.pdf"
-    },
-    {
-      "timestamp": "15:10:27",
-      "datetime": "2026-12-22T15:10:27.892109",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "15:10:27",
-      "datetime": "2026-12-22T15:10:27.898233",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for PricewaterhouseCoopers GmbH WPG."
-    },
-    {
-      "timestamp": "15:10:29",
-      "datetime": "2026-12-22T15:10:29.898894",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Werkstudent*in (m/w/d) im Bereich Consulting f\u00fcr Geografische Informationssysteme' at inno2grid GmbH (ID: job-linkedin-4503170376)"
-    },
-    {
-      "timestamp": "15:10:29",
-      "datetime": "2026-12-22T15:10:29.899862",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4503170376.pdf"
-    },
-    {
-      "timestamp": "15:10:29",
-      "datetime": "2026-12-22T15:10:29.900438",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4503170376.pdf"
-    },
-    {
-      "timestamp": "15:10:29",
-      "datetime": "2026-12-22T15:10:29.901024",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "15:10:29",
-      "datetime": "2026-12-22T15:10:29.907524",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for inno2grid GmbH."
-    },
-    {
       "timestamp": "15:10:31",
       "datetime": "2026-12-22T15:10:31.908166",
       "level": "INFO",
@@ -359,6 +311,54 @@
       "datetime": "2026-12-25T06:44:28.795517",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "14:25:32",
+      "datetime": "2026-12-25T14:25:32.379104",
+      "level": "INFO",
+      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
+    },
+    {
+      "timestamp": "14:25:46",
+      "datetime": "2026-12-25T14:25:46.409584",
+      "level": "SUCCESS",
+      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
+    },
+    {
+      "timestamp": "14:25:46",
+      "datetime": "2026-12-25T14:25:46.410548",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 1 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "14:25:46",
+      "datetime": "2026-12-25T14:25:46.411457",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'GTM Engineering Working Student' at ARC Intelligence (ID: job-linkedin-4504219845)"
+    },
+    {
+      "timestamp": "14:25:46",
+      "datetime": "2026-12-25T14:25:46.412502",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4504219845.pdf"
+    },
+    {
+      "timestamp": "14:25:46",
+      "datetime": "2026-12-25T14:25:46.413256",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4504219845.pdf"
+    },
+    {
+      "timestamp": "14:25:46",
+      "datetime": "2026-12-25T14:25:46.414051",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "14:25:46",
+      "datetime": "2026-12-25T14:25:46.421717",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for ARC Intelligence."
     }
   ]
 }
