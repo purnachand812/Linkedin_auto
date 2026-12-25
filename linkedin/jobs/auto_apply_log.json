@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "15:10:27",
-      "datetime": "2026-12-22T15:10:27.890135",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 3 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "15:10:27",
       "datetime": "2026-12-22T15:10:27.890560",
       "level": "INFO",
       "message": "Initiating autonomous application: 'Praktikant:in / Werkstudent:in Risikomanagement (w/m/d)' at PricewaterhouseCoopers GmbH WPG (ID: job-ba-18989_988999004_S)"
@@ -359,6 +353,12 @@
       "datetime": "2026-12-24T23:49:31.012798",
       "level": "SUCCESS",
       "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
+    },
+    {
+      "timestamp": "00:28:21",
+      "datetime": "2026-12-25T00:28:21.219903",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
   ]
 }
