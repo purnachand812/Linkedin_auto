@@ -44,7 +44,8 @@
     "job-linkedin-4503138032::recruiting@bilancor.de",
     "job-linkedin-4503170376::recruiting@inno2grid.de",
     "job-linkedin-4503658114::kontakt@pflegia.de",
-    "job-linkedin-4503826248::contact@acceleratetomorrow.com"
+    "job-linkedin-4503826248::contact@acceleratetomorrow.com",
+    "job-linkedin-4504219845::recruiting@arcintelligence.ai"
   ],
   "history": [
     {
@@ -361,6 +362,13 @@
       "to_email": "recruiting@hermaid.com",
       "gmail_draft_id": "r1459818845682199013",
       "created_at": "2026-12-24T14:39:43.685741"
+    },
+    {
+      "key": "job-linkedin-4504219845::recruiting@arcintelligence.ai",
+      "company": "ARC Intelligence",
+      "to_email": "recruiting@arcintelligence.ai",
+      "gmail_draft_id": "r-4626345082292276415",
+      "created_at": "2026-12-25T14:31:42.167049"
     }
   ]
 }
