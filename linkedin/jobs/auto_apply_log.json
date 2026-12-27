@@ -1,18 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "14:31:51",
-      "datetime": "2026-12-24T14:31:51.238803",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "14:31:51",
-      "datetime": "2026-12-24T14:31:51.247826",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for Thermondo."
-    },
-    {
       "timestamp": "14:31:53",
       "datetime": "2026-12-24T14:31:53.248967",
       "level": "INFO",
@@ -359,6 +347,18 @@
       "datetime": "2026-12-27T18:39:10.078375",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "22:43:14",
+      "datetime": "2026-12-27T22:43:14.253186",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "22:43:14",
+      "datetime": "2026-12-27T22:43:14.254470",
+      "level": "SUCCESS",
+      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
     }
   ]
 }
