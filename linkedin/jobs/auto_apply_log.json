@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "14:31:51",
-      "datetime": "2026-12-24T14:31:51.238041",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-12951_de91b65d_7a06_411e__S.pdf"
-    },
-    {
-      "timestamp": "14:31:51",
       "datetime": "2026-12-24T14:31:51.238803",
       "level": "SUCCESS",
       "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
@@ -359,6 +353,12 @@
       "datetime": "2026-12-27T13:45:42.727711",
       "level": "SUCCESS",
       "message": "Application confirmed & tracked with downloadable PDFs for Dr.-Ing. Phillip K\u00e4ser Consulting GmbH."
+    },
+    {
+      "timestamp": "18:39:10",
+      "datetime": "2026-12-27T18:39:10.078375",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
   ]
 }
