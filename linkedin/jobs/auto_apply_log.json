@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "14:32:10",
-      "datetime": "2026-12-23T14:32:10.977920",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "14:32:10",
       "datetime": "2026-12-23T14:32:10.983742",
       "level": "SUCCESS",
       "message": "Application confirmed & tracked with downloadable PDFs for greenventory."
@@ -357,6 +351,12 @@
     {
       "timestamp": "03:00:46",
       "datetime": "2026-12-27T03:00:46.197801",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "06:11:31",
+      "datetime": "2026-12-27T06:11:31.405359",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
