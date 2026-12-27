@@ -1,84 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "14:32:10",
-      "datetime": "2026-12-23T14:32:10.983742",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for greenventory."
-    },
-    {
-      "timestamp": "20:19:19",
-      "datetime": "2026-12-23T20:19:19.838985",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "20:19:19",
-      "datetime": "2026-12-23T20:19:19.839948",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "23:53:45",
-      "datetime": "2026-12-23T23:53:45.828060",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "23:53:45",
-      "datetime": "2026-12-23T23:53:45.829466",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "00:34:40",
-      "datetime": "2026-12-24T00:34:40.311315",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "03:51:08",
-      "datetime": "2026-12-24T03:51:08.944428",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "06:54:41",
-      "datetime": "2026-12-24T06:54:41.638493",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "14:31:30",
-      "datetime": "2026-12-24T14:31:30.968259",
-      "level": "INFO",
-      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
-    },
-    {
-      "timestamp": "14:31:51",
-      "datetime": "2026-12-24T14:31:51.234021",
-      "level": "SUCCESS",
-      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
-    },
-    {
-      "timestamp": "14:31:51",
-      "datetime": "2026-12-24T14:31:51.235211",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 3 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "14:31:51",
-      "datetime": "2026-12-24T14:31:51.235853",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Werkstudent Sales Operations \u2013 AI & Automation (m/w/d)' at Thermondo (ID: job-ba-12951_de91b65d_7a06_411e__S)"
-    },
-    {
-      "timestamp": "14:31:51",
-      "datetime": "2026-12-24T14:31:51.237134",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-ba-12951_de91b65d_7a06_411e__S.pdf"
-    },
-    {
       "timestamp": "14:31:51",
       "datetime": "2026-12-24T14:31:51.238041",
       "level": "SUCCESS",
@@ -359,6 +281,84 @@
       "datetime": "2026-12-27T06:11:31.405359",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "13:45:24",
+      "datetime": "2026-12-27T13:45:24.249546",
+      "level": "INFO",
+      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
+    },
+    {
+      "timestamp": "13:45:40",
+      "datetime": "2026-12-27T13:45:40.018857",
+      "level": "SUCCESS",
+      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
+    },
+    {
+      "timestamp": "13:45:40",
+      "datetime": "2026-12-27T13:45:40.020405",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 2 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "13:45:40",
+      "datetime": "2026-12-27T13:45:40.021069",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Working Student (w/m/d) - SAP HANA Cloud Infrastructure' at SAP SE (ID: job-ba-10001_1004205056_S)"
+    },
+    {
+      "timestamp": "13:45:40",
+      "datetime": "2026-12-27T13:45:40.022807",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-ba-10001_1004205056_S.pdf"
+    },
+    {
+      "timestamp": "13:45:40",
+      "datetime": "2026-12-27T13:45:40.023717",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-10001_1004205056_S.pdf"
+    },
+    {
+      "timestamp": "13:45:40",
+      "datetime": "2026-12-27T13:45:40.024416",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "13:45:40",
+      "datetime": "2026-12-27T13:45:40.032314",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for SAP SE."
+    },
+    {
+      "timestamp": "13:45:42",
+      "datetime": "2026-12-27T13:45:42.033616",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent/Praktikant (m/w/d) f\u00fcr die IT- und ISMS-Beratung' at Dr.-Ing. Phillip K\u00e4ser Consulting GmbH (ID: job-linkedin-4503801017)"
+    },
+    {
+      "timestamp": "13:45:42",
+      "datetime": "2026-12-27T13:45:42.198077",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4503801017.pdf"
+    },
+    {
+      "timestamp": "13:45:42",
+      "datetime": "2026-12-27T13:45:42.398028",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4503801017.pdf"
+    },
+    {
+      "timestamp": "13:45:42",
+      "datetime": "2026-12-27T13:45:42.417311",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "13:45:42",
+      "datetime": "2026-12-27T13:45:42.727711",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for Dr.-Ing. Phillip K\u00e4ser Consulting GmbH."
     }
   ]
 }
