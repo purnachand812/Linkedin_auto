@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "14:31:53",
-      "datetime": "2026-12-24T14:31:53.252332",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "14:31:53",
       "datetime": "2026-12-24T14:31:53.260800",
       "level": "SUCCESS",
       "message": "Application confirmed & tracked with downloadable PDFs for LexVance PartG mbB."
@@ -357,6 +351,12 @@
     {
       "timestamp": "02:31:46",
       "datetime": "2026-12-28T02:31:46.186029",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "03:36:03",
+      "datetime": "2026-12-28T03:36:03.968389",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
