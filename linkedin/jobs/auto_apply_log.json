@@ -1,54 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "14:31:53",
-      "datetime": "2026-12-24T14:31:53.260800",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for LexVance PartG mbB."
-    },
-    {
-      "timestamp": "14:31:55",
-      "datetime": "2026-12-24T14:31:55.261929",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'AI & Business Operations Intern (m/f/d)' at Accelerate Tomorrow (ID: job-linkedin-4503826248)"
-    },
-    {
-      "timestamp": "14:31:55",
-      "datetime": "2026-12-24T14:31:55.263529",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4503826248.pdf"
-    },
-    {
-      "timestamp": "14:31:55",
-      "datetime": "2026-12-24T14:31:55.264476",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4503826248.pdf"
-    },
-    {
-      "timestamp": "14:31:55",
-      "datetime": "2026-12-24T14:31:55.265333",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "14:31:55",
-      "datetime": "2026-12-24T14:31:55.273714",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for Accelerate Tomorrow."
-    },
-    {
-      "timestamp": "20:23:36",
-      "datetime": "2026-12-24T20:23:36.834450",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "20:23:36",
-      "datetime": "2026-12-24T20:23:36.835539",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
       "timestamp": "23:49:31",
       "datetime": "2026-12-24T23:49:31.011520",
       "level": "INFO",
@@ -359,6 +311,54 @@
       "datetime": "2026-12-28T03:36:03.968389",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "10:37:30",
+      "datetime": "2026-12-28T10:37:30.017374",
+      "level": "INFO",
+      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
+    },
+    {
+      "timestamp": "10:37:40",
+      "datetime": "2026-12-28T10:37:40.327354",
+      "level": "SUCCESS",
+      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
+    },
+    {
+      "timestamp": "10:37:40",
+      "datetime": "2026-12-28T10:37:40.328038",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 1 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "10:37:40",
+      "datetime": "2026-12-28T10:37:40.328431",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent (w|m|d) Controlling / Finance' at JDE Peet's (ID: job-linkedin-4494534233)"
+    },
+    {
+      "timestamp": "10:37:40",
+      "datetime": "2026-12-28T10:37:40.329027",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4494534233.pdf"
+    },
+    {
+      "timestamp": "10:37:40",
+      "datetime": "2026-12-28T10:37:40.329458",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4494534233.pdf"
+    },
+    {
+      "timestamp": "10:37:40",
+      "datetime": "2026-12-28T10:37:40.329956",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "10:37:40",
+      "datetime": "2026-12-28T10:37:40.336277",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for JDE Peet's."
     }
   ]
 }
