@@ -1,174 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "06:44:28",
-      "datetime": "2026-12-25T06:44:28.795517",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "14:25:32",
-      "datetime": "2026-12-25T14:25:32.379104",
-      "level": "INFO",
-      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
-    },
-    {
-      "timestamp": "14:25:46",
-      "datetime": "2026-12-25T14:25:46.409584",
-      "level": "SUCCESS",
-      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
-    },
-    {
-      "timestamp": "14:25:46",
-      "datetime": "2026-12-25T14:25:46.410548",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 1 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "14:25:46",
-      "datetime": "2026-12-25T14:25:46.411457",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'GTM Engineering Working Student' at ARC Intelligence (ID: job-linkedin-4504219845)"
-    },
-    {
-      "timestamp": "14:25:46",
-      "datetime": "2026-12-25T14:25:46.412502",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4504219845.pdf"
-    },
-    {
-      "timestamp": "14:25:46",
-      "datetime": "2026-12-25T14:25:46.413256",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4504219845.pdf"
-    },
-    {
-      "timestamp": "14:25:46",
-      "datetime": "2026-12-25T14:25:46.414051",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "14:25:46",
-      "datetime": "2026-12-25T14:25:46.421717",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for ARC Intelligence."
-    },
-    {
-      "timestamp": "19:58:49",
-      "datetime": "2026-12-25T19:58:49.817262",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "19:58:49",
-      "datetime": "2026-12-25T19:58:49.818515",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "23:37:07",
-      "datetime": "2026-12-25T23:37:07.862772",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "23:37:07",
-      "datetime": "2026-12-25T23:37:07.864577",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "23:43:29",
-      "datetime": "2026-12-25T23:43:29.266111",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "23:43:29",
-      "datetime": "2026-12-25T23:43:29.267719",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "03:33:49",
-      "datetime": "2026-12-26T03:33:49.633731",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "03:49:53",
-      "datetime": "2026-12-26T03:49:53.057413",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "10:43:53",
-      "datetime": "2026-12-26T10:43:53.655545",
-      "level": "INFO",
-      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
-    },
-    {
-      "timestamp": "10:43:58",
-      "datetime": "2026-12-26T10:43:58.055479",
-      "level": "SUCCESS",
-      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
-    },
-    {
-      "timestamp": "10:43:58",
-      "datetime": "2026-12-26T10:43:58.058421",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "16:43:19",
-      "datetime": "2026-12-26T16:43:19.037090",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "20:34:33",
-      "datetime": "2026-12-26T20:34:33.049441",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "20:34:33",
-      "datetime": "2026-12-26T20:34:33.051130",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "23:11:31",
-      "datetime": "2026-12-26T23:11:31.352733",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "23:11:31",
-      "datetime": "2026-12-26T23:11:31.355663",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "00:14:55",
-      "datetime": "2026-12-27T00:14:55.382958",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "03:00:46",
-      "datetime": "2026-12-27T03:00:46.197801",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "06:11:31",
-      "datetime": "2026-12-27T06:11:31.405359",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
       "timestamp": "13:45:24",
       "datetime": "2026-12-27T13:45:24.249546",
       "level": "INFO",
@@ -359,6 +191,174 @@
       "datetime": "2026-12-29T03:49:27.329598",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "11:50:42",
+      "datetime": "2026-12-29T11:50:42.425966",
+      "level": "INFO",
+      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
+    },
+    {
+      "timestamp": "11:50:57",
+      "datetime": "2026-12-29T11:50:57.393819",
+      "level": "SUCCESS",
+      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
+    },
+    {
+      "timestamp": "11:50:57",
+      "datetime": "2026-12-29T11:50:57.394952",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 5 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "11:50:57",
+      "datetime": "2026-12-29T11:50:57.404392",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent Finance & Tax in der Energiewirtschaft mit Schwerpunkt Technologie (m/w/d)' at Deloitte GmbH (ID: job-ba-15794_472030_50628_1_S)"
+    },
+    {
+      "timestamp": "11:50:57",
+      "datetime": "2026-12-29T11:50:57.412929",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-ba-15794_472030_50628_1_S.pdf"
+    },
+    {
+      "timestamp": "11:50:57",
+      "datetime": "2026-12-29T11:50:57.413555",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-15794_472030_50628_1_S.pdf"
+    },
+    {
+      "timestamp": "11:50:57",
+      "datetime": "2026-12-29T11:50:57.414129",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "11:50:57",
+      "datetime": "2026-12-29T11:50:57.420103",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for Deloitte GmbH."
+    },
+    {
+      "timestamp": "11:50:59",
+      "datetime": "2026-12-29T11:50:59.420901",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent*in (m/w/d) Digitale Infrastrukturen' at inno2grid GmbH (ID: job-linkedin-4505008816)"
+    },
+    {
+      "timestamp": "11:50:59",
+      "datetime": "2026-12-29T11:50:59.422137",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4505008816.pdf"
+    },
+    {
+      "timestamp": "11:50:59",
+      "datetime": "2026-12-29T11:50:59.422782",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4505008816.pdf"
+    },
+    {
+      "timestamp": "11:50:59",
+      "datetime": "2026-12-29T11:50:59.423411",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "11:50:59",
+      "datetime": "2026-12-29T11:50:59.429655",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for inno2grid GmbH."
+    },
+    {
+      "timestamp": "11:51:01",
+      "datetime": "2026-12-29T11:51:01.430447",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Master's Internship (Pflichtpraktikum) \u2013 Computational Chemistry (m/f/d)' at ecopals (ID: job-linkedin-4505032489)"
+    },
+    {
+      "timestamp": "11:51:01",
+      "datetime": "2026-12-29T11:51:01.431740",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4505032489.pdf"
+    },
+    {
+      "timestamp": "11:51:01",
+      "datetime": "2026-12-29T11:51:01.432399",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4505032489.pdf"
+    },
+    {
+      "timestamp": "11:51:01",
+      "datetime": "2026-12-29T11:51:01.433059",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "11:51:01",
+      "datetime": "2026-12-29T11:51:01.440103",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for ecopals."
+    },
+    {
+      "timestamp": "11:51:03",
+      "datetime": "2026-12-29T11:51:03.440962",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'AI & Business Operations Intern (m/f/d)' at Accelerate Tomorrow (ID: job-linkedin-4504732626)"
+    },
+    {
+      "timestamp": "11:51:03",
+      "datetime": "2026-12-29T11:51:03.442162",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4504732626.pdf"
+    },
+    {
+      "timestamp": "11:51:03",
+      "datetime": "2026-12-29T11:51:03.442825",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4504732626.pdf"
+    },
+    {
+      "timestamp": "11:51:03",
+      "datetime": "2026-12-29T11:51:03.443424",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "11:51:03",
+      "datetime": "2026-12-29T11:51:03.449849",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for Accelerate Tomorrow."
+    },
+    {
+      "timestamp": "11:51:05",
+      "datetime": "2026-12-29T11:51:05.450654",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Founders Associate Praktikum (Full Time) DtC Health Brand (m/w/d)' at FORT\u0112A\u00ae (ID: job-linkedin-4504712420)"
+    },
+    {
+      "timestamp": "11:51:05",
+      "datetime": "2026-12-29T11:51:05.451902",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4504712420.pdf"
+    },
+    {
+      "timestamp": "11:51:05",
+      "datetime": "2026-12-29T11:51:05.452581",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4504712420.pdf"
+    },
+    {
+      "timestamp": "11:51:05",
+      "datetime": "2026-12-29T11:51:05.453164",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "11:51:05",
+      "datetime": "2026-12-29T11:51:05.459522",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for FORT\u0112A\u00ae."
     }
   ]
 }
