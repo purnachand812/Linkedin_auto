@@ -1,114 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "13:45:40",
-      "datetime": "2026-12-27T13:45:40.023717",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-10001_1004205056_S.pdf"
-    },
-    {
-      "timestamp": "13:45:40",
-      "datetime": "2026-12-27T13:45:40.024416",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "13:45:40",
-      "datetime": "2026-12-27T13:45:40.032314",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for SAP SE."
-    },
-    {
-      "timestamp": "13:45:42",
-      "datetime": "2026-12-27T13:45:42.033616",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Werkstudent/Praktikant (m/w/d) f\u00fcr die IT- und ISMS-Beratung' at Dr.-Ing. Phillip K\u00e4ser Consulting GmbH (ID: job-linkedin-4503801017)"
-    },
-    {
-      "timestamp": "13:45:42",
-      "datetime": "2026-12-27T13:45:42.198077",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4503801017.pdf"
-    },
-    {
-      "timestamp": "13:45:42",
-      "datetime": "2026-12-27T13:45:42.398028",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4503801017.pdf"
-    },
-    {
-      "timestamp": "13:45:42",
-      "datetime": "2026-12-27T13:45:42.417311",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "13:45:42",
-      "datetime": "2026-12-27T13:45:42.727711",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for Dr.-Ing. Phillip K\u00e4ser Consulting GmbH."
-    },
-    {
-      "timestamp": "18:39:10",
-      "datetime": "2026-12-27T18:39:10.078375",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "22:43:14",
-      "datetime": "2026-12-27T22:43:14.253186",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "22:43:14",
-      "datetime": "2026-12-27T22:43:14.254470",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "23:21:55",
-      "datetime": "2026-12-27T23:21:55.173346",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "23:21:55",
-      "datetime": "2026-12-27T23:21:55.174957",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "02:31:46",
-      "datetime": "2026-12-28T02:31:46.186029",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "03:36:03",
-      "datetime": "2026-12-28T03:36:03.968389",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "10:37:30",
-      "datetime": "2026-12-28T10:37:30.017374",
-      "level": "INFO",
-      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
-    },
-    {
-      "timestamp": "10:37:40",
-      "datetime": "2026-12-28T10:37:40.327354",
-      "level": "SUCCESS",
-      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
-    },
-    {
-      "timestamp": "10:37:40",
-      "datetime": "2026-12-28T10:37:40.328038",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 1 meeting freshness (<=7d) & criteria."
-    },
-    {
       "timestamp": "10:37:40",
       "datetime": "2026-12-28T10:37:40.328431",
       "level": "INFO",
@@ -359,6 +251,114 @@
       "datetime": "2026-12-30T07:29:26.646885",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "15:27:23",
+      "datetime": "2026-12-30T15:27:23.138308",
+      "level": "INFO",
+      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
+    },
+    {
+      "timestamp": "15:27:43",
+      "datetime": "2026-12-30T15:27:43.992539",
+      "level": "SUCCESS",
+      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
+    },
+    {
+      "timestamp": "15:27:43",
+      "datetime": "2026-12-30T15:27:43.993528",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 3 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "15:27:43",
+      "datetime": "2026-12-30T15:27:43.994065",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Founder\u2019s Associate Werkstudent:in' at Northbound (ID: job-linkedin-4505364676)"
+    },
+    {
+      "timestamp": "15:27:43",
+      "datetime": "2026-12-30T15:27:43.995073",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4505364676.pdf"
+    },
+    {
+      "timestamp": "15:27:43",
+      "datetime": "2026-12-30T15:27:43.995856",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4505364676.pdf"
+    },
+    {
+      "timestamp": "15:27:43",
+      "datetime": "2026-12-30T15:27:43.996671",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "15:27:44",
+      "datetime": "2026-12-30T15:27:44.004608",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for Northbound."
+    },
+    {
+      "timestamp": "15:27:46",
+      "datetime": "2026-12-30T15:27:46.005571",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent (m/w/d) \u2013 Consulting, AI & Office Management' at DETR Consulting (ID: job-linkedin-4505367823)"
+    },
+    {
+      "timestamp": "15:27:46",
+      "datetime": "2026-12-30T15:27:46.006985",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4505367823.pdf"
+    },
+    {
+      "timestamp": "15:27:46",
+      "datetime": "2026-12-30T15:27:46.007774",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4505367823.pdf"
+    },
+    {
+      "timestamp": "15:27:46",
+      "datetime": "2026-12-30T15:27:46.008562",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "15:27:46",
+      "datetime": "2026-12-30T15:27:46.016844",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for DETR Consulting."
+    },
+    {
+      "timestamp": "15:27:48",
+      "datetime": "2026-12-30T15:27:48.017796",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent Corporate Reporting (all genders)' at P\u0178UR | Tele Columbus (ID: job-linkedin-4497413370)"
+    },
+    {
+      "timestamp": "15:27:48",
+      "datetime": "2026-12-30T15:27:48.249455",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4497413370.pdf"
+    },
+    {
+      "timestamp": "15:27:48",
+      "datetime": "2026-12-30T15:27:48.251216",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4497413370.pdf"
+    },
+    {
+      "timestamp": "15:27:48",
+      "datetime": "2026-12-30T15:27:48.359637",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "15:27:48",
+      "datetime": "2026-12-30T15:27:48.647042",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for P\u0178UR | Tele Columbus."
     }
   ]
 }
