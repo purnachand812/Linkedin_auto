@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "13:45:40",
-      "datetime": "2026-12-27T13:45:40.021069",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Working Student (w/m/d) - SAP HANA Cloud Infrastructure' at SAP SE (ID: job-ba-10001_1004205056_S)"
-    },
-    {
-      "timestamp": "13:45:40",
       "datetime": "2026-12-27T13:45:40.022807",
       "level": "SUCCESS",
       "message": "Tailored Europass CV & PDF generated: resume_job-ba-10001_1004205056_S.pdf"
@@ -357,6 +351,12 @@
     {
       "timestamp": "00:53:33",
       "datetime": "2026-12-30T00:53:33.374999",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "00:59:13",
+      "datetime": "2026-12-30T00:59:13.294566",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
