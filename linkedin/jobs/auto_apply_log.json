@@ -2,18 +2,6 @@
   "entries": [
     {
       "timestamp": "10:37:40",
-      "datetime": "2026-12-28T10:37:40.328431",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Werkstudent (w|m|d) Controlling / Finance' at JDE Peet's (ID: job-linkedin-4494534233)"
-    },
-    {
-      "timestamp": "10:37:40",
-      "datetime": "2026-12-28T10:37:40.329027",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4494534233.pdf"
-    },
-    {
-      "timestamp": "10:37:40",
       "datetime": "2026-12-28T10:37:40.329458",
       "level": "SUCCESS",
       "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4494534233.pdf"
@@ -359,6 +347,18 @@
       "datetime": "2026-12-30T15:27:48.647042",
       "level": "SUCCESS",
       "message": "Application confirmed & tracked with downloadable PDFs for P\u0178UR | Tele Columbus."
+    },
+    {
+      "timestamp": "21:33:12",
+      "datetime": "2026-12-30T21:33:12.732612",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "21:33:12",
+      "datetime": "2026-12-30T21:33:12.734161",
+      "level": "SUCCESS",
+      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
     }
   ]
 }
