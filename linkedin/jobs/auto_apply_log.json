@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "13:45:40",
-      "datetime": "2026-12-27T13:45:40.022807",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-ba-10001_1004205056_S.pdf"
-    },
-    {
-      "timestamp": "13:45:40",
       "datetime": "2026-12-27T13:45:40.023717",
       "level": "SUCCESS",
       "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-10001_1004205056_S.pdf"
@@ -357,6 +351,12 @@
     {
       "timestamp": "00:59:13",
       "datetime": "2026-12-30T00:59:13.294566",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "07:29:26",
+      "datetime": "2026-12-30T07:29:26.646885",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
