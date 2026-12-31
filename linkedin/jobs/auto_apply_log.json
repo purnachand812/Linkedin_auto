@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "10:37:40",
-      "datetime": "2026-12-28T10:37:40.329956",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "10:37:40",
       "datetime": "2026-12-28T10:37:40.336277",
       "level": "SUCCESS",
       "message": "Application confirmed & tracked with downloadable PDFs for JDE Peet's."
@@ -357,6 +351,12 @@
     {
       "timestamp": "00:42:52",
       "datetime": "2026-12-31T00:42:52.309360",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "02:02:20",
+      "datetime": "2026-12-31T02:02:20.896816",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
