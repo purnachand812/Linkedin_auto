@@ -1,84 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "21:16:10",
-      "datetime": "2026-12-28T21:16:10.748464",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "21:16:10",
-      "datetime": "2026-12-28T21:16:10.750117",
-      "level": "SUCCESS",
-      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
-    },
-    {
-      "timestamp": "02:40:04",
-      "datetime": "2026-12-29T02:40:04.512494",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "03:49:27",
-      "datetime": "2026-12-29T03:49:27.329598",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "11:50:42",
-      "datetime": "2026-12-29T11:50:42.425966",
-      "level": "INFO",
-      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
-    },
-    {
-      "timestamp": "11:50:57",
-      "datetime": "2026-12-29T11:50:57.393819",
-      "level": "SUCCESS",
-      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
-    },
-    {
-      "timestamp": "11:50:57",
-      "datetime": "2026-12-29T11:50:57.394952",
-      "level": "INFO",
-      "message": "Radar scan: 16 active jobs, 5 meeting freshness (<=7d) & criteria."
-    },
-    {
-      "timestamp": "11:50:57",
-      "datetime": "2026-12-29T11:50:57.404392",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Werkstudent Finance & Tax in der Energiewirtschaft mit Schwerpunkt Technologie (m/w/d)' at Deloitte GmbH (ID: job-ba-15794_472030_50628_1_S)"
-    },
-    {
-      "timestamp": "11:50:57",
-      "datetime": "2026-12-29T11:50:57.412929",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-ba-15794_472030_50628_1_S.pdf"
-    },
-    {
-      "timestamp": "11:50:57",
-      "datetime": "2026-12-29T11:50:57.413555",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-15794_472030_50628_1_S.pdf"
-    },
-    {
-      "timestamp": "11:50:57",
-      "datetime": "2026-12-29T11:50:57.414129",
-      "level": "SUCCESS",
-      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
-    },
-    {
-      "timestamp": "11:50:57",
-      "datetime": "2026-12-29T11:50:57.420103",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for Deloitte GmbH."
-    },
-    {
-      "timestamp": "11:50:59",
-      "datetime": "2026-12-29T11:50:59.420901",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Werkstudent*in (m/w/d) Digitale Infrastrukturen' at inno2grid GmbH (ID: job-linkedin-4505008816)"
-    },
-    {
       "timestamp": "11:50:59",
       "datetime": "2026-12-29T11:50:59.422137",
       "level": "SUCCESS",
@@ -359,6 +281,84 @@
       "datetime": "2026-12-31T09:40:08.064446",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "17:37:39",
+      "datetime": "2026-12-31T17:37:39.231202",
+      "level": "INFO",
+      "message": "20-Hour Refresh Cadence triggered: scraping live LinkedIn opportunities in Berlin (<= 4 to 7 days)."
+    },
+    {
+      "timestamp": "17:37:50",
+      "datetime": "2026-12-31T17:37:50.903246",
+      "level": "SUCCESS",
+      "message": "Real-time LinkedIn job radar refreshed with live Berlin postings."
+    },
+    {
+      "timestamp": "17:37:50",
+      "datetime": "2026-12-31T17:37:50.904800",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 2 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "17:37:50",
+      "datetime": "2026-12-31T17:37:50.905796",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Working Student Junior Solution Advisor | Solution Innovation Team, BTM Solution Advisory (m/f/d)' at SAP SE (ID: job-ba-10001_1004214459_S)"
+    },
+    {
+      "timestamp": "17:37:50",
+      "datetime": "2026-12-31T17:37:50.907487",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-ba-10001_1004214459_S.pdf"
+    },
+    {
+      "timestamp": "17:37:50",
+      "datetime": "2026-12-31T17:37:50.908707",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-ba-10001_1004214459_S.pdf"
+    },
+    {
+      "timestamp": "17:37:50",
+      "datetime": "2026-12-31T17:37:50.909976",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "17:37:50",
+      "datetime": "2026-12-31T17:37:50.920456",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for SAP SE."
+    },
+    {
+      "timestamp": "17:37:52",
+      "datetime": "2026-12-31T17:37:52.921883",
+      "level": "INFO",
+      "message": "Initiating autonomous application: 'Werkstudent Business Development/Sales (m/f/x)' at PlanD (ID: job-linkedin-4504245086)"
+    },
+    {
+      "timestamp": "17:37:52",
+      "datetime": "2026-12-31T17:37:52.923803",
+      "level": "SUCCESS",
+      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4504245086.pdf"
+    },
+    {
+      "timestamp": "17:37:52",
+      "datetime": "2026-12-31T17:37:52.925099",
+      "level": "SUCCESS",
+      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4504245086.pdf"
+    },
+    {
+      "timestamp": "17:37:52",
+      "datetime": "2026-12-31T17:37:52.926072",
+      "level": "SUCCESS",
+      "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
+    },
+    {
+      "timestamp": "17:37:52",
+      "datetime": "2026-12-31T17:37:52.938744",
+      "level": "SUCCESS",
+      "message": "Application confirmed & tracked with downloadable PDFs for PlanD."
     }
   ]
 }

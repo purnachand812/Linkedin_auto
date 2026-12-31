@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T15:27:43.990272",
+  "updated_at": "2026-12-31T17:37:50.899888",
   "drafts": [
     {
       "draft_id": "draft-job-ba-13151_1663584_1_S",
@@ -272,6 +272,44 @@
       "notes": "",
       "created_at": "2026-12-29T11:50:50.121182",
       "updated_at": "2026-12-29T11:50:50.121182"
+    },
+    {
+      "draft_id": "draft-job-ba-10001_1004214459_S",
+      "job_id": "job-ba-10001_1004214459_S",
+      "job_title": "Working Student Junior Solution Advisor | Solution Innovation Team, BTM Solution Advisory (m/f/d)",
+      "company": "SAP SE",
+      "location": "Berlin , Germany",
+      "work_type": "Werkstudent",
+      "language": "en",
+      "detected_language": "en",
+      "portal_source": "BUNDESAGENTUR",
+      "portal_name": "Bundesagentur für Arbeit",
+      "match_score": 99,
+      "job_url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004214459-S",
+      "resume_url": "/resumes/resume_job-ba-10001_1004214459_S.pdf",
+      "cover_letter_url": "/resumes/cover_letter_job-ba-10001_1004214459_S.pdf",
+      "to_name": "SAP SE Recruiting / Hiring Team",
+      "contact_role": "Hiring Manager / Talent Acquisition",
+      "to_email": "careers@sap.com",
+      "suggested_emails": [
+        "careers@sap.com"
+      ],
+      "all_extracted_emails": [
+        "careers@sap.com"
+      ],
+      "contact_phone": "",
+      "confidence": "EXTRACTED_EMAIL",
+      "confidence_label": "Direct Email Extracted",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=SAP+recruiter+OR+hiring+manager+OR+Data+Science+lead",
+      "subject": "Working Student Junior Solution Advisor | Solution Innovation Team, BTM Solution Advisory (m/f/d) - Purnachandra Madhukar",
+      "body": "Hi SAP SE Team,\n\nI came across your Working Student Junior Solution Advisor | Solution Innovation Team, BTM Solution Advisory (m/f/d) opening at SAP SE (https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004214459-S) and wanted to reach out directly.\n\nI am currently doing my M.Sc. Data Science, AI & Digital Business at GISMA University of Applied Sciences in Berlin (Expected 2028), with hands-on internship experience in Python, ML pipelines, and SQL/Redis optimization. I am already based in Berlin with full Werkstudent and internship work rights (no sponsorship needed).\n\nFull disclosure with a small personal touch: I actually discovered this role, tailored my 1-page CV, and prepared this draft using my own open-source project, Linkedin_auto (https://github.com/purnachand812/Linkedin_auto). I review every email myself before sending - no blind spam.\n\nI have attached my 1-page CV and cover letter so I won't repeat the details here. Happy to have a quick chat whenever it suits you.\n\nBest,\nPurnachandra Madhukar\n+49 15511064761 | purnachand0812@gmail.com\nPortfolio: https://purnachanddandu.netlify.app/\nLinkedIn: https://linkedin.com/in/purnachanddandu | GitHub: https://github.com/purnachand812",
+      "status": "DRAFT",
+      "sent_at": "",
+      "follow_up_count": 0,
+      "follow_up_draft": "",
+      "notes": "",
+      "created_at": "2026-12-31T17:37:48.776128",
+      "updated_at": "2026-12-31T17:37:48.776128"
     },
     {
       "draft_id": "draft-job-linkedin-4502579875",
@@ -1310,6 +1348,44 @@
       "notes": "",
       "created_at": "2026-12-28T10:37:40.325311",
       "updated_at": "2026-12-28T10:37:40.325311"
+    },
+    {
+      "draft_id": "draft-job-linkedin-4504245086",
+      "job_id": "job-linkedin-4504245086",
+      "job_title": "Werkstudent Business Development/Sales (m/f/x)",
+      "company": "PlanD",
+      "location": "Berlin, Berlin, Germany",
+      "work_type": "Werkstudent",
+      "language": "en",
+      "detected_language": "en",
+      "portal_source": "LINKEDIN",
+      "portal_name": "LinkedIn Easy Apply",
+      "match_score": 95,
+      "job_url": "https://www.linkedin.com/jobs/view/4504245086/",
+      "resume_url": "/resumes/resume_job-linkedin-4504245086.pdf",
+      "cover_letter_url": "/resumes/cover_letter_job-linkedin-4504245086.pdf",
+      "to_name": "PlanD Recruiting / Hiring Team",
+      "contact_role": "Hiring Manager / Talent Acquisition",
+      "to_email": "recruiting@pland.de",
+      "suggested_emails": [
+        "recruiting@pland.de",
+        "careers@pland.de",
+        "jobs@pland.de"
+      ],
+      "all_extracted_emails": [],
+      "contact_phone": "",
+      "confidence": "INFERRED_DOMAIN",
+      "confidence_label": "Suggested Recruiting Email (Verify)",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=PlanD+recruiter+OR+hiring+manager+OR+Engineering+lead",
+      "subject": "Werkstudent Business Development/Sales (m/f/x) - Purnachandra Madhukar",
+      "body": "Hi PlanD Team,\n\nI came across your Werkstudent Business Development/Sales (m/f/x) opening at PlanD (https://www.linkedin.com/jobs/view/4504245086/) and wanted to reach out directly.\n\nI am currently doing my M.Sc. Data Science, AI & Digital Business at GISMA University of Applied Sciences in Berlin (Expected 2028), with hands-on internship experience in Python, ML pipelines, and SQL/Redis optimization. I am already based in Berlin with full Werkstudent and internship work rights (no sponsorship needed).\n\nFull disclosure with a small personal touch: I actually discovered this role, tailored my 1-page CV, and prepared this draft using my own open-source project, Linkedin_auto (https://github.com/purnachand812/Linkedin_auto). I review every email myself before sending - no blind spam.\n\nI have attached my 1-page CV and cover letter so I won't repeat the details here. Happy to have a quick chat whenever it suits you.\n\nBest,\nPurnachandra Madhukar\n+49 15511064761 | purnachand0812@gmail.com\nPortfolio: https://purnachanddandu.netlify.app/\nLinkedIn: https://linkedin.com/in/purnachanddandu | GitHub: https://github.com/purnachand812",
+      "status": "DRAFT",
+      "sent_at": "",
+      "follow_up_count": 0,
+      "follow_up_draft": "",
+      "notes": "",
+      "created_at": "2026-12-31T17:37:50.899786",
+      "updated_at": "2026-12-31T17:37:50.899786"
     },
     {
       "draft_id": "draft-job-gh-wolt-8500719",
