@@ -2,18 +2,6 @@
   "entries": [
     {
       "timestamp": "11:50:59",
-      "datetime": "2026-12-29T11:50:59.422137",
-      "level": "SUCCESS",
-      "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4505008816.pdf"
-    },
-    {
-      "timestamp": "11:50:59",
-      "datetime": "2026-12-29T11:50:59.422782",
-      "level": "SUCCESS",
-      "message": "Tailored Cover Letter & PDF generated: cover_letter_job-linkedin-4505008816.pdf"
-    },
-    {
-      "timestamp": "11:50:59",
       "datetime": "2026-12-29T11:50:59.423411",
       "level": "SUCCESS",
       "message": "Resolved 5 screener questions (German phone +49 15511064761, Berlin resident, no driving licence)."
@@ -359,6 +347,18 @@
       "datetime": "2026-12-31T17:37:52.938744",
       "level": "SUCCESS",
       "message": "Application confirmed & tracked with downloadable PDFs for PlanD."
+    },
+    {
+      "timestamp": "22:57:20",
+      "datetime": "2026-12-31T22:57:20.041935",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "22:57:20",
+      "datetime": "2026-12-31T22:57:20.043770",
+      "level": "SUCCESS",
+      "message": "End-of-day summary report dispatched to purnachand0812@gmail.com (AWAITING_SMTP_CONFIG)."
     }
   ]
 }
