@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "timestamp": "10:37:40",
-      "datetime": "2026-12-28T10:37:40.336277",
-      "level": "SUCCESS",
-      "message": "Application confirmed & tracked with downloadable PDFs for JDE Peet's."
-    },
-    {
       "timestamp": "21:16:10",
       "datetime": "2026-12-28T21:16:10.748464",
       "level": "INFO",
@@ -357,6 +351,12 @@
     {
       "timestamp": "02:02:20",
       "datetime": "2026-12-31T02:02:20.896816",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "09:40:08",
+      "datetime": "2026-12-31T09:40:08.064446",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
