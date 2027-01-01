@@ -2,12 +2,6 @@
   "entries": [
     {
       "timestamp": "11:51:01",
-      "datetime": "2026-12-29T11:51:01.430447",
-      "level": "INFO",
-      "message": "Initiating autonomous application: 'Master's Internship (Pflichtpraktikum) \u2013 Computational Chemistry (m/f/d)' at ecopals (ID: job-linkedin-4505032489)"
-    },
-    {
-      "timestamp": "11:51:01",
       "datetime": "2026-12-29T11:51:01.431740",
       "level": "SUCCESS",
       "message": "Tailored Europass CV & PDF generated: resume_job-linkedin-4505032489.pdf"
@@ -357,6 +351,12 @@
     {
       "timestamp": "03:29:52",
       "datetime": "2027-01-01T03:29:52.901953",
+      "level": "INFO",
+      "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
+    },
+    {
+      "timestamp": "11:41:23",
+      "datetime": "2027-01-01T11:41:23.652360",
       "level": "INFO",
       "message": "Radar scan: 16 active jobs, 0 meeting freshness (<=7d) & criteria."
     }
